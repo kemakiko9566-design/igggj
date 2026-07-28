@@ -1,6 +1,7 @@
 /* ============================================
-   LOVE DOG INTERNATIONAL — VAULT TERMINAL EFFECTS
-   CRT / Glitch / Data Decay — 10% accent on 90% stable UI
+   LOVE DOG INTERNATIONAL — Gothic Underground Terminal
+   Digital Corruption Effects — 10% accent on 90% stable UI
+   Black + Blood Red + Bone White + Acid Green
    ============================================ */
 
 (function () {
@@ -41,7 +42,7 @@
                 }
             }
             targetLine.textContent = corrupted;
-            targetLine.style.color = '#B23A32';
+            targetLine.style.color = '#B11226';
 
             setTimeout(function() {
                 targetLine.textContent = targetText;
@@ -70,7 +71,7 @@
             '> SCANNING...',
             '> MEMORY OK',
             '> DATABASE CONNECTED',
-            '> VAULT-OS RUNNING',
+            '> LD-OS RUNNING',
             '> WARNING: SIGNAL DEGRADED'
         ];
 
@@ -78,12 +79,12 @@
             if (document.hidden) return;
 
             var ghost = document.createElement('div');
-            ghost.style.cssText = 'position:fixed;bottom:20px;left:20px;font-family:IBM Plex Mono,monospace;font-size:10px;color:#4A4940;letter-spacing:0.15em;z-index:8500;pointer-events:none;opacity:0;transition:opacity 1s ease;text-transform:uppercase;';
+            ghost.style.cssText = 'position:fixed;bottom:20px;left:20px;font-family:JetBrains Mono,monospace;font-size:10px;color:#333333;letter-spacing:0.15em;z-index:8500;pointer-events:none;opacity:0;transition:opacity 1s ease;text-transform:uppercase;';
             ghost.textContent = messages[Math.floor(Math.random() * messages.length)];
             document.body.appendChild(ghost);
 
             requestAnimationFrame(function() {
-                ghost.style.opacity = '0.6';
+                ghost.style.opacity = '0.5';
             });
 
             setTimeout(function() {
@@ -103,7 +104,7 @@
 
     /* ============================================
        3. CORRUPTED FRAME — Subtle border flicker
-       On hover, card borders shift very slightly
+       On hover, card borders shift to blood red briefly
        ============================================ */
     function initCorruptedFrame() {
         var cards = document.querySelectorAll('.creature-card, .mission-card, .class-card, .kennel-channel');
@@ -111,7 +112,7 @@
         cards.forEach(function(card) {
             card.addEventListener('mouseenter', function() {
                 if (Math.random() > 0.7) {
-                    this.style.borderColor = '#B7A84A';
+                    this.style.borderColor = '#B11226';
                     var self = this;
                     setTimeout(function() {
                         self.style.borderColor = '';
@@ -131,13 +132,13 @@
         cards.forEach(function(card) {
             card.addEventListener('mouseenter', function() {
                 var scan = document.createElement('div');
-                scan.style.cssText = 'position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#B7A84A,transparent);opacity:0;pointer-events:none;transition:top 0.6s ease,opacity 0.3s ease;z-index:5;';
+                scan.style.cssText = 'position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#B11226,transparent);opacity:0;pointer-events:none;transition:top 0.6s ease,opacity 0.3s ease;z-index:5;';
                 this.style.position = 'relative';
                 this.style.overflow = 'hidden';
                 this.appendChild(scan);
 
                 requestAnimationFrame(function() {
-                    scan.style.opacity = '0.5';
+                    scan.style.opacity = '0.4';
                     scan.style.top = '100%';
                 });
 

@@ -1,48 +1,48 @@
 /* ============================================
    LOVE DOG INTERNATIONAL
-   Vault Terminal System — Fallout Shelter × Pip-Boy × SCP Archive
-   Retro Futurism Industrial Design — Est. 1999
+   Gothic Underground Terminal
+   Black + Blood Red + Bone White + Acid Green
+   Est. 1999 — Digital Corruption Archive
    ============================================ */
 
 /* ============================================
-   1. DESIGN TOKENS
+   1. DESIGN TOKENS — Strict 4-Color System
    ============================================ */
 :root {
-    /* --- Color: Industrial Black --- */
-    --c-bg: #10100D;
-    --c-bg-elevated: #16150F;
-    --c-surface: #1C1A14;
-    --c-surface-hover: #22201A;
+    /* --- Primary Background: Pure Black (70%) --- */
+    --c-bg: #050505;
+    --c-bg-elevated: #0A0A0A;
+    --c-surface: #0D0D0D;
+    --c-surface-hover: #121212;
 
-    /* --- Color: Old Monitor Yellow-Green (Primary UI) --- */
-    --c-primary: #B7A84A;
-    --c-primary-dim: #6B6230;
-    --c-primary-faint: #3A3520;
+    /* --- Blood Red: Brand Identity (8%) --- */
+    --c-blood: #B11226;
+    --c-blood-dim: #6A0A16;
+    --c-blood-faint: #2E050A;
 
-    /* --- Color: Old Paper (Secondary Text) --- */
-    --c-secondary: #D8CC8A;
-    --c-secondary-dim: #8A8260;
+    /* --- Bone White: Text & Info (20%) --- */
+    --c-bone: #F2F2F0;
+    --c-bone-dim: #888880;
 
-    /* --- Color: Warning Red --- */
-    --c-warning: #B23A32;
-    --c-warning-dim: #6A1F1B;
-    --c-warning-faint: #3A1210;
+    /* --- Toxic Green: Status & Data Anomaly (2%) --- */
+    --c-toxic: #39FF14;
+    --c-toxic-dim: #1E7D0A;
 
-    /* --- Color: Auxiliary Gray --- */
-    --c-muted: #4A4940;
-    --c-muted-dim: #2A2924;
+    /* --- Derived Grays --- */
+    --c-muted: #333333;
+    --c-muted-dim: #1A1A1A;
 
     /* --- Borders --- */
-    --c-border: #2A2820;
-    --c-border-light: #3A3828;
-    --c-border-bright: #6B6230;
-    --c-border-primary: #B7A84A;
+    --c-border: #1A1A1A;
+    --c-border-light: #2A2A2A;
+    --c-border-bright: #3A3A3A;
+    --c-border-blood: #4A0A12;
 
     /* --- Typography --- */
-    --font-display: 'Bebas Neue', 'Teko', 'Impact', sans-serif;
-    --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Courier New', monospace;
+    --font-display: 'Cinzel', 'Times New Roman', serif;
+    --font-industrial: 'Bebas Neue', 'Impact', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
     --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-    --font-pixel: 'Press Start 2P', monospace;
 
     /* --- Spacing --- */
     --space-xs: 0.5rem;
@@ -73,7 +73,7 @@ html {
 
 body {
     background: var(--c-bg);
-    color: var(--c-secondary);
+    color: var(--c-bone-dim);
     font-family: var(--font-body);
     font-size: 14px;
     line-height: 1.65;
@@ -83,13 +83,13 @@ body {
 }
 
 a {
-    color: var(--c-primary);
+    color: var(--c-blood);
     text-decoration: none;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 a:hover {
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 button {
@@ -111,17 +111,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::selection {
-    background: var(--c-primary);
-    color: var(--c-bg);
+    background: var(--c-blood);
+    color: var(--c-bone);
 }
 
 .hidden { display: none !important; }
 
-/* Scrollbar — terminal style */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--c-bg); border-left: 1px solid var(--c-border); }
-::-webkit-scrollbar-thumb { background: var(--c-primary-dim); border: 1px solid var(--c-border); }
-::-webkit-scrollbar-thumb:hover { background: var(--c-primary); }
+::-webkit-scrollbar-thumb { background: var(--c-blood-dim); border: 1px solid var(--c-border); }
+::-webkit-scrollbar-thumb:hover { background: var(--c-blood); }
 
 /* ============================================
    3. CRT OVERLAYS (10% — subtle, persistent)
@@ -152,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
         0deg,
         rgba(0, 0, 0, 0) 0px,
         rgba(0, 0, 0, 0) 1px,
-        rgba(183, 168, 74, 0.025) 2px,
+        rgba(242, 242, 240, 0.018) 2px,
         rgba(0, 0, 0, 0) 3px
     );
 }
@@ -179,7 +179,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ============================================
-   4. ENTRY OVERLAY — SYSTEM BOOT
+   4. ENTRY OVERLAY — Terminal Access
    ============================================ */
 #entry-overlay {
     position: fixed;
@@ -194,22 +194,22 @@ h1, h2, h3, h4, h5, h6 {
     overflow: hidden;
 }
 
-/* Boot screen — terminal panel */
+/* Terminal panel */
 .entry-archive {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     width: 100%;
     max-width: 480px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
 }
 
 .entry-archive-brand {
     font-family: var(--font-display);
     font-size: 2.2rem;
-    color: var(--c-primary);
-    letter-spacing: 0.06em;
+    color: var(--c-blood);
+    letter-spacing: 0.08em;
     text-align: center;
     padding: 24px 0 0;
     line-height: 1;
@@ -218,8 +218,8 @@ h1, h2, h3, h4, h5, h6 {
 .entry-archive-brand-2 {
     font-family: var(--font-display);
     font-size: 1.4rem;
-    color: var(--c-secondary-dim);
-    letter-spacing: 0.15em;
+    color: var(--c-bone-dim);
+    letter-spacing: 0.18em;
     text-align: center;
     padding: 2px 0 16px;
     border-bottom: 1px solid var(--c-border);
@@ -228,7 +228,7 @@ h1, h2, h3, h4, h5, h6 {
 .entry-archive-node {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.2em;
     text-align: center;
     padding: 10px 0;
@@ -258,15 +258,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .entry-data-key {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .entry-data-val {
-    color: var(--c-primary);
+    color: var(--c-blood);
     font-weight: 500;
     letter-spacing: 0.05em;
+}
+
+/* ONLINE status uses toxic green — 2% rule */
+.entry-data-val.online {
+    color: var(--c-toxic);
+    text-shadow: 0 0 4px rgba(57, 255, 20, 0.3);
 }
 
 .entry-data-val.blink {
@@ -278,7 +284,7 @@ h1, h2, h3, h4, h5, h6 {
     50%, 100% { opacity: 0.4; }
 }
 
-/* Enter button — industrial */
+/* Enter button — industrial, red border */
 .boot-enter-btn {
     display: flex;
     flex-direction: column;
@@ -286,7 +292,7 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: center;
     padding: 16px 24px;
     border: none;
-    border-top: 1px solid var(--c-border-bright);
+    border-top: 1px solid var(--c-border-blood);
     background: var(--c-bg-elevated);
     cursor: pointer;
     transition: background 0.2s ease;
@@ -294,26 +300,26 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .boot-enter-btn:hover {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .boot-enter-btn:hover .boot-enter-text,
 .boot-enter-btn:hover .boot-enter-sub {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .boot-enter-text {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1.1rem;
-    color: var(--c-primary);
-    letter-spacing: 0.1em;
+    color: var(--c-blood);
+    letter-spacing: 0.12em;
     transition: color 0.2s ease;
 }
 
 .boot-enter-sub {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
     margin-top: 4px;
     transition: color 0.2s ease;
@@ -338,7 +344,7 @@ h1, h2, h3, h4, h5, h6 {
 .boot-rain-bg, .boot-pixel-dog, .boot-terminal, .boot-glitch-area { display: none; }
 
 /* ============================================
-   5. NAVIGATION — Console Bar
+   5. NAVIGATION
    ============================================ */
 #main-nav {
     position: fixed;
@@ -347,7 +353,7 @@ h1, h2, h3, h4, h5, h6 {
     right: 0;
     height: var(--nav-height);
     background: var(--c-bg-elevated);
-    border-bottom: 1px solid var(--c-border-bright);
+    border-bottom: 1px solid var(--c-border-blood);
     z-index: 500;
     transform: translateY(-100%);
     display: flex;
@@ -374,20 +380,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-logo-mark {
     font-size: 0.9rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .nav-logo-text {
     font-family: var(--font-display);
     font-size: 1.1rem;
-    color: var(--c-primary);
-    letter-spacing: 0.05em;
+    color: var(--c-blood);
+    letter-spacing: 0.06em;
 }
 
 .nav-logo-sub {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
 }
 
@@ -401,7 +407,7 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     padding: 0 12px;
@@ -414,7 +420,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-links a:hover {
-    color: var(--c-primary);
+    color: var(--c-blood);
     background: var(--c-surface);
 }
 
@@ -424,17 +430,18 @@ h1, h2, h3, h4, h5, h6 {
     gap: 6px;
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
+/* System online dot — toxic green (2% rule) */
 .nav-status-dot {
     width: 6px;
     height: 6px;
-    background: var(--c-primary);
+    background: var(--c-toxic);
     border-radius: 50%;
-    box-shadow: 0 0 4px var(--c-primary);
+    box-shadow: 0 0 4px rgba(57, 255, 20, 0.5);
     animation: navDotPulse 2s ease-in-out infinite;
 }
 
@@ -445,12 +452,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-scanline {
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--c-primary-dim), transparent);
+    background: linear-gradient(90deg, transparent, var(--c-blood-dim), transparent);
     opacity: 0.3;
 }
 
 /* ============================================
-   6. SECTION HEADER — Archive Label
+   6. SECTION HEADER
    ============================================ */
 section {
     padding: var(--space-xl) 24px;
@@ -469,34 +476,34 @@ section:last-of-type {
     gap: 16px;
     margin-bottom: var(--space-md);
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--c-border-bright);
+    border-bottom: 1px solid var(--c-border-blood);
 }
 
 .section-num {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.1em;
 }
 
 .section-title {
     font-family: var(--font-display);
     font-size: 2rem;
-    color: var(--c-primary);
-    letter-spacing: 0.04em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
     line-height: 1;
 }
 
 .section-cn {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
     margin-left: auto;
 }
 
 /* ============================================
-   7. HERO — System Status Panel
+   7. HERO
    ============================================ */
 .section-hero {
     min-height: 100vh;
@@ -504,7 +511,7 @@ section:last-of-type {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    border-bottom: 1px solid var(--c-border-bright);
+    border-bottom: 1px solid var(--c-border-blood);
     position: relative;
     overflow: hidden;
 }
@@ -532,7 +539,7 @@ section:last-of-type {
 .hero-tag {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     margin-bottom: 20px;
@@ -552,15 +559,15 @@ section:last-of-type {
     display: block;
     font-family: var(--font-display);
     font-size: clamp(3rem, 8vw, 5.5rem);
-    color: var(--c-primary);
-    letter-spacing: 0.02em;
+    color: var(--c-bone);
+    letter-spacing: 0.04em;
     line-height: 0.95;
 }
 
 .hero-title-line-2 {
     font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--c-secondary-dim);
-    letter-spacing: 0.08em;
+    color: var(--c-blood);
+    letter-spacing: 0.1em;
 }
 
 .hero-subtitle {
@@ -571,7 +578,7 @@ section:last-of-type {
 .hero-sub-en {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.15em;
     text-transform: uppercase;
 }
@@ -579,7 +586,7 @@ section:last-of-type {
 .hero-sub-cn {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
 }
 
@@ -587,7 +594,7 @@ section:last-of-type {
     font-family: var(--font-display);
     font-size: 8rem;
     color: transparent;
-    -webkit-text-stroke: 1px var(--c-primary-dim);
+    -webkit-text-stroke: 1px var(--c-blood-dim);
     line-height: 1;
     margin: 8px 0 24px;
     opacity: 0;
@@ -601,7 +608,7 @@ section:last-of-type {
 .hero-desc p {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.08em;
     line-height: 1.8;
 }
@@ -616,29 +623,29 @@ section:last-of-type {
     opacity: 0;
 }
 
-/* Industrial Buttons */
+/* Industrial Buttons — red border, black bg */
 .btn-primary, .btn-secondary {
     display: flex;
     flex-direction: column;
     padding: 14px 28px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     transition: all 0.2s ease;
     text-decoration: none;
 }
 
 .btn-primary {
-    border-color: var(--c-primary);
+    border-color: var(--c-blood);
 }
 
 .btn-primary:hover {
-    background: var(--c-primary);
-    border-color: var(--c-primary);
+    background: var(--c-blood);
+    border-color: var(--c-blood);
 }
 
 .btn-primary:hover .btn-text,
 .btn-primary:hover .btn-sub {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .btn-secondary {
@@ -650,10 +657,10 @@ section:last-of-type {
 }
 
 .btn-text {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1rem;
-    color: var(--c-primary);
-    letter-spacing: 0.08em;
+    color: var(--c-blood);
+    letter-spacing: 0.1em;
     line-height: 1;
     transition: color 0.2s ease;
 }
@@ -661,7 +668,7 @@ section:last-of-type {
 .btn-sub {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
     margin-top: 4px;
     transition: color 0.2s ease;
@@ -690,7 +697,7 @@ section:last-of-type {
 .scroll-line {
     width: 1px;
     height: 30px;
-    background: var(--c-primary-dim);
+    background: var(--c-blood-dim);
     animation: scrollLinePulse 2s ease-in-out infinite;
 }
 
@@ -700,7 +707,7 @@ section:last-of-type {
 }
 
 /* ============================================
-   8. WORLD VIEW — System Log
+   8. WORLD VIEW
    ============================================ */
 .worldview-content {
     display: grid;
@@ -724,14 +731,14 @@ section:last-of-type {
 .wv-year {
     font-family: var(--font-display);
     font-size: 1.8rem;
-    color: var(--c-primary);
-    letter-spacing: 0.03em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
 }
 
 .wv-year-line {
     flex: 1;
     height: 1px;
-    background: var(--c-border-bright);
+    background: var(--c-border-blood);
 }
 
 .wv-text-block {
@@ -742,13 +749,13 @@ section:last-of-type {
 .wv-lead, .wv-lead-en {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.05em;
     line-height: 1.8;
 }
 
 .wv-lead-en {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     font-size: 0.72rem;
 }
 
@@ -778,14 +785,14 @@ section:last-of-type {
 }
 
 .wv-ct-icon {
-    color: var(--c-primary);
+    color: var(--c-blood);
     font-size: 0.8rem;
 }
 
 .wv-ct-text {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
 }
 
@@ -795,9 +802,9 @@ section:last-of-type {
     border: 1px solid var(--c-border);
 }
 
-/* Manifesto — Vault Document */
+/* Manifesto — Classified Document */
 .wv-manifesto {
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     padding: 0;
     align-self: start;
@@ -815,11 +822,11 @@ section:last-of-type {
 .manifesto-stamp {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-warning);
+    color: var(--c-blood);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     padding: 2px 8px;
-    border: 1px solid var(--c-warning-dim);
+    border: 1px solid var(--c-blood-dim);
 }
 
 .manifesto-id {
@@ -836,14 +843,14 @@ section:last-of-type {
 .manifesto-quote, .manifesto-quote-en {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.03em;
     line-height: 1.8;
     margin-bottom: 4px;
 }
 
 .manifesto-quote-en {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     font-size: 0.7rem;
 }
 
@@ -851,11 +858,11 @@ section:last-of-type {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--c-border);
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .manifesto-quote-final-en {
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
 }
 
 .manifesto-footer {
@@ -872,16 +879,16 @@ section:last-of-type {
 }
 
 .manifesto-seal {
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
 }
 
 /* ============================================
-   9. CREATURE FILES — Creature Record Cards
+   9. CREATURE FILES
    ============================================ */
 .creatures-intro, .creatures-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 24px;
 }
@@ -907,7 +914,7 @@ section:last-of-type {
 }
 
 .creature-card:hover {
-    border-color: var(--c-border-bright);
+    border-color: var(--c-border-blood);
     background: var(--c-surface-hover);
     z-index: 2;
 }
@@ -932,7 +939,7 @@ section:last-of-type {
 .cc-id {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.05em;
     font-weight: 500;
 }
@@ -946,7 +953,7 @@ section:last-of-type {
 .cc-portrait {
     width: 64px;
     height: 64px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -958,14 +965,14 @@ section:last-of-type {
 
 .cc-portrait-glyph {
     font-size: 1.8rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     opacity: 0.8;
 }
 
 .cc-portrait-scan {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent, rgba(183, 168, 74, 0.08), transparent);
+    background: linear-gradient(180deg, transparent, rgba(177, 18, 38, 0.06), transparent);
     pointer-events: none;
 }
 
@@ -999,12 +1006,12 @@ section:last-of-type {
 .cc-val {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.03em;
 }
 
-.cc-val-class { color: var(--c-primary); }
-.cc-val-threat { color: var(--c-warning); }
+.cc-val-class { color: var(--c-blood); }
+.cc-val-threat { color: var(--c-blood); }
 .cc-val-status { display: flex; align-items: center; gap: 4px; }
 
 .status-dot {
@@ -1014,8 +1021,11 @@ section:last-of-type {
     display: inline-block;
 }
 
-.status-searching { background: var(--c-primary); animation: navDotPulse 2s infinite; }
-.status-active { background: var(--c-warning); }
+/* Searching = toxic green (active scan) */
+.status-searching { background: var(--c-toxic); animation: navDotPulse 2s infinite; }
+/* Active = blood red (on mission) */
+.status-active { background: var(--c-blood); }
+/* Dormant = gray */
 .status-dormant { background: var(--c-muted); }
 
 .creature-card-footer {
@@ -1030,14 +1040,14 @@ section:last-of-type {
 .cc-btn {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     transition: color 0.2s ease;
 }
 
 .cc-btn:hover {
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .cc-blood {
@@ -1053,7 +1063,7 @@ section:last-of-type {
 .dogma-intro, .dogma-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -1071,7 +1081,7 @@ section:last-of-type {
     gap: 24px;
     margin-bottom: 32px;
     padding: 20px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
 }
 
@@ -1096,7 +1106,7 @@ section:last-of-type {
 
 .dd-ring-fill {
     fill: none;
-    stroke: var(--c-primary);
+    stroke: var(--c-blood);
     stroke-width: 2;
     stroke-linecap: square;
     stroke-dasharray: 326.7;
@@ -1114,16 +1124,16 @@ section:last-of-type {
 }
 
 .dd-overall-num {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 2.5rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     line-height: 1;
 }
 
 .dd-overall-label {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
 }
 
@@ -1163,7 +1173,7 @@ section:last-of-type {
 .dd-cat-name {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -1179,7 +1189,7 @@ section:last-of-type {
 
 .dd-cat-fill {
     height: 100%;
-    background: var(--c-primary);
+    background: var(--c-blood);
     width: 0;
     transition: width 0.8s ease;
 }
@@ -1187,7 +1197,7 @@ section:last-of-type {
 .dd-cat-stats {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     min-width: 50px;
     text-align: right;
 }
@@ -1200,12 +1210,12 @@ section:last-of-type {
     display: none;
 }
 
-/* Tabs — File System Navigation */
+/* Tabs */
 .dogma-tabs {
     display: flex;
     gap: 0;
     margin-bottom: 0;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     border-bottom: none;
 }
 
@@ -1229,7 +1239,7 @@ section:last-of-type {
 
 .dogma-tab.active {
     background: var(--c-surface);
-    border-bottom: 2px solid var(--c-primary);
+    border-bottom: 2px solid var(--c-blood);
 }
 
 .dogma-tab:hover {
@@ -1243,13 +1253,13 @@ section:last-of-type {
 .dt-name {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .dogma-tab.active .dt-name {
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .dt-count {
@@ -1261,7 +1271,7 @@ section:last-of-type {
 /* Panels */
 .dogma-panel {
     display: none;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     padding: 0;
 }
 
@@ -1286,7 +1296,7 @@ section:last-of-type {
     border-bottom: 1px solid var(--c-border);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -1296,7 +1306,7 @@ section:last-of-type {
 }
 
 .dsc-cn {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     font-size: 0.65rem;
     margin-left: auto;
 }
@@ -1325,7 +1335,7 @@ section:last-of-type {
 }
 
 .dogma-item.completed {
-    background: rgba(183, 168, 74, 0.05);
+    background: rgba(177, 18, 38, 0.04);
 }
 
 .di-check {
@@ -1343,9 +1353,9 @@ section:last-of-type {
 }
 
 .dogma-item.completed .di-check {
-    background: var(--c-primary);
-    color: var(--c-bg);
-    border-color: var(--c-primary);
+    background: var(--c-blood);
+    color: var(--c-bone);
+    border-color: var(--c-blood);
 }
 
 .di-content {
@@ -1355,12 +1365,12 @@ section:last-of-type {
 .di-name {
     font-family: var(--font-body);
     font-size: 0.78rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.02em;
 }
 
 .di-en {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     font-size: 0.72rem;
 }
 
@@ -1374,7 +1384,7 @@ section:last-of-type {
 .di-num {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.05em;
 }
 
@@ -1382,7 +1392,7 @@ section:last-of-type {
 .dogma-dna {
     margin-top: 24px;
     padding: 20px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
 }
 
@@ -1400,21 +1410,21 @@ section:last-of-type {
 .dna-section-title {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    color: var(--c-primary);
-    letter-spacing: 0.04em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
 }
 
 .dna-section-sub {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-left: auto;
 }
 
 .dogma-dna-desc, .dogma-dna-desc-en {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
     margin-bottom: 4px;
 }
@@ -1429,33 +1439,33 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
     padding: 10px 24px;
-    border: 1px solid var(--c-primary);
+    border: 1px solid var(--c-blood);
     background: var(--c-bg-elevated);
     transition: all 0.2s ease;
     margin-bottom: 16px;
 }
 
 .dogma-dna-btn:hover {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .dogma-dna-btn:hover .dda-text,
 .dogma-dna-btn:hover .dda-sub {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .dda-text {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 0.95rem;
-    color: var(--c-primary);
-    letter-spacing: 0.06em;
+    color: var(--c-blood);
+    letter-spacing: 0.08em;
     transition: color 0.2s ease;
 }
 
 .dda-sub {
     font-family: var(--font-mono);
     font-size: 0.58rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-top: 2px;
     transition: color 0.2s ease;
 }
@@ -1474,7 +1484,7 @@ section:last-of-type {
 .ddr-label, .ddr-date {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.08em;
 }
 
@@ -1485,7 +1495,7 @@ section:last-of-type {
 .ddr-archetype-label {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.08em;
     margin-bottom: 4px;
 }
@@ -1493,14 +1503,14 @@ section:last-of-type {
 .ddr-archetype-name {
     font-family: var(--font-display);
     font-size: 1.4rem;
-    color: var(--c-primary);
-    letter-spacing: 0.03em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
 }
 
 .ddr-archetype-cn {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 16px;
 }
 
@@ -1514,7 +1524,7 @@ section:last-of-type {
 .ddr-rec-label {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.08em;
     margin-bottom: 8px;
 }
@@ -1528,19 +1538,19 @@ section:last-of-type {
 .ddr-rec-list > div {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     padding: 4px 8px;
-    border-left: 2px solid var(--c-primary-dim);
+    border-left: 2px solid var(--c-blood-dim);
     background: var(--c-bg-elevated);
 }
 
 /* ============================================
-   11. SPECIES CLASSIFICATION — Class Database
+   11. SPECIES CLASSIFICATION
    ============================================ */
 .classes-intro, .classes-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -1567,7 +1577,7 @@ section:last-of-type {
 }
 
 .class-card:hover {
-    border-color: var(--c-border-bright);
+    border-color: var(--c-border-blood);
     background: var(--c-surface-hover);
     z-index: 2;
 }
@@ -1575,28 +1585,28 @@ section:last-of-type {
 .class-card-glyph {
     font-size: 2rem;
     margin-bottom: 12px;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .class-card-name {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    color: var(--c-primary);
-    letter-spacing: 0.03em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 
 .class-card-cn {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 12px;
 }
 
 .class-card-desc {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
     margin-bottom: 12px;
     padding-bottom: 12px;
@@ -1612,7 +1622,7 @@ section:last-of-type {
 .class-card-tags span {
     font-family: var(--font-mono);
     font-size: 0.58rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.05em;
     padding: 2px 6px;
     border: 1px solid var(--c-border);
@@ -1625,7 +1635,7 @@ section:last-of-type {
 .contracts-intro, .contracts-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -1652,7 +1662,7 @@ section:last-of-type {
 }
 
 .mission-card:hover {
-    border-color: var(--c-border-bright);
+    border-color: var(--c-border-blood);
     background: var(--c-surface-hover);
     z-index: 2;
 }
@@ -1669,7 +1679,7 @@ section:last-of-type {
 .mission-id {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.08em;
 }
 
@@ -1683,15 +1693,15 @@ section:last-of-type {
 }
 
 .mission-open {
-    color: var(--c-primary);
-    border-color: var(--c-primary-dim);
-    background: rgba(183, 168, 74, 0.05);
+    color: var(--c-blood);
+    border-color: var(--c-blood-dim);
+    background: rgba(177, 18, 38, 0.05);
 }
 
 .mission-urgent {
-    color: var(--c-warning);
-    border-color: var(--c-warning-dim);
-    background: rgba(178, 58, 50, 0.08);
+    color: var(--c-blood);
+    border-color: var(--c-blood);
+    background: rgba(177, 18, 38, 0.1);
     animation: urgentBlink 2s steps(2) infinite;
 }
 
@@ -1708,8 +1718,8 @@ section:last-of-type {
 .mission-title {
     font-family: var(--font-display);
     font-size: 1.1rem;
-    color: var(--c-secondary);
-    letter-spacing: 0.02em;
+    color: var(--c-bone);
+    letter-spacing: 0.03em;
     margin-bottom: 4px;
 }
 
@@ -1745,7 +1755,7 @@ section:last-of-type {
 .mm-stars {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-warning);
+    color: var(--c-blood);
     letter-spacing: 0.05em;
 }
 
@@ -1756,11 +1766,11 @@ section:last-of-type {
 .mm-val {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .mm-reward {
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .mission-reqs {
@@ -1785,7 +1795,7 @@ section:last-of-type {
 .req-tag {
     font-family: var(--font-mono);
     font-size: 0.58rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
     padding: 2px 6px;
     border: 1px solid var(--c-border);
@@ -1810,28 +1820,28 @@ section:last-of-type {
 .mission-btn {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     padding: 4px 10px;
-    border: 1px solid var(--c-primary-dim);
+    border: 1px solid var(--c-blood-dim);
     background: transparent;
     transition: all 0.2s ease;
 }
 
 .mission-btn:hover {
-    background: var(--c-primary);
-    color: var(--c-bg);
-    border-color: var(--c-primary);
+    background: var(--c-blood);
+    color: var(--c-bone);
+    border-color: var(--c-blood);
 }
 
 /* ============================================
-   13. CREATIVE DNA — SPECIAL Attribute Bars
+   13. CREATIVE DNA — Attribute Bars
    ============================================ */
 .dna-intro, .dna-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -1849,7 +1859,7 @@ section:last-of-type {
 }
 
 .dna-visual {
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     padding: 24px;
     display: flex;
@@ -1871,7 +1881,7 @@ section:last-of-type {
     top: 0;
     bottom: 0;
     width: 1px;
-    background: var(--c-primary-dim);
+    background: var(--c-blood-dim);
 }
 
 .helix-left { left: 20px; }
@@ -1888,7 +1898,7 @@ section:last-of-type {
 
 .dna-bar {
     height: 2px;
-    background: var(--c-primary);
+    background: var(--c-blood);
     margin: 0 15px;
     opacity: 0.6;
     animation: dnaBarPulse 3s ease-in-out infinite;
@@ -1906,21 +1916,22 @@ section:last-of-type {
     gap: 6px;
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
+/* Scan dot — toxic green (scanning) */
 .dna-scan-dot {
     width: 6px;
     height: 6px;
-    background: var(--c-primary);
+    background: var(--c-toxic);
     border-radius: 50%;
     animation: navDotPulse 2s infinite;
 }
 
 .dna-results {
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     padding: 20px;
 }
@@ -1936,7 +1947,7 @@ section:last-of-type {
 .dna-result-id, .dna-result-date {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.08em;
 }
 
@@ -1960,7 +1971,7 @@ section:last-of-type {
 .dt-name {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -1968,7 +1979,7 @@ section:last-of-type {
 .dt-value {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .dt-bar {
@@ -1981,7 +1992,7 @@ section:last-of-type {
 
 .dt-bar-fill {
     height: 100%;
-    background: var(--c-primary);
+    background: var(--c-blood);
     width: 0;
     transition: width 1.2s ease;
     position: relative;
@@ -2017,16 +2028,16 @@ section:last-of-type {
 }
 
 .dcs-value {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1.2rem;
-    color: var(--c-primary);
-    letter-spacing: 0.03em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
 }
 
 .dcs-sub {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
 }
 
 .dna-similar {
@@ -2060,13 +2071,13 @@ section:last-of-type {
 .ds-name {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .ds-match {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .dna-btn {
@@ -2074,43 +2085,43 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
     padding: 10px 20px;
-    border: 1px solid var(--c-primary);
+    border: 1px solid var(--c-blood);
     background: transparent;
     width: 100%;
     transition: all 0.2s ease;
 }
 
 .dna-btn:hover {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .dna-btn:hover span {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .dna-btn span:first-child {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 0.95rem;
-    color: var(--c-primary);
-    letter-spacing: 0.06em;
+    color: var(--c-blood);
+    letter-spacing: 0.08em;
     transition: color 0.2s ease;
 }
 
 .dna-btn-sub {
     font-family: var(--font-mono);
     font-size: 0.58rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-top: 2px;
     transition: color 0.2s ease;
 }
 
 /* ============================================
-   14. SOUL SCANNER SECTION — Scan Terminal
+   14. SOUL SCANNER SECTION
    ============================================ */
 .soul-intro, .soul-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -2122,7 +2133,7 @@ section:last-of-type {
 }
 
 .soul-desc-card {
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     padding: 0;
 }
@@ -2139,7 +2150,7 @@ section:last-of-type {
 .soul-desc-label {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.08em;
 }
 
@@ -2169,21 +2180,21 @@ section:last-of-type {
 .soul-ch-num {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.1em;
 }
 
 .soul-ch-title {
     font-family: var(--font-display);
     font-size: 1rem;
-    color: var(--c-secondary);
-    letter-spacing: 0.03em;
+    color: var(--c-bone);
+    letter-spacing: 0.05em;
 }
 
 .soul-ch-cn {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
 }
 
 .soul-scan-cta {
@@ -2205,12 +2216,12 @@ section:last-of-type {
 .soul-scan-stat {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
 }
 
 .soul-scan-stat strong {
-    color: var(--c-primary);
+    color: var(--c-blood);
     font-weight: 500;
 }
 
@@ -2223,44 +2234,44 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
     padding: 12px 32px;
-    border: 1px solid var(--c-primary);
+    border: 1px solid var(--c-blood);
     background: var(--c-bg);
     transition: all 0.2s ease;
 }
 
 .soul-scan-btn:hover {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .soul-scan-btn:hover .soul-scan-btn-en,
 .soul-scan-btn:hover .soul-scan-btn-cn {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .soul-scan-btn-en {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1rem;
-    color: var(--c-primary);
-    letter-spacing: 0.06em;
+    color: var(--c-blood);
+    letter-spacing: 0.1em;
     transition: color 0.2s ease;
 }
 
 .soul-scan-btn-cn {
     font-family: var(--font-mono);
     font-size: 0.58rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-top: 2px;
     transition: color 0.2s ease;
 }
 
 .soul-scan-btn-arrow {
-    color: var(--c-primary);
+    color: var(--c-blood);
     margin-left: 8px;
     transition: color 0.2s ease;
 }
 
 .soul-scan-btn:hover .soul-scan-btn-arrow {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .soul-previous-result {
@@ -2270,8 +2281,8 @@ section:last-of-type {
 .soul-rescan-notice {
     margin-top: 16px;
     padding: 12px 16px;
-    border: 1px solid var(--c-warning-dim);
-    background: rgba(178, 58, 50, 0.05);
+    border: 1px solid var(--c-blood-dim);
+    background: rgba(177, 18, 38, 0.04);
 }
 
 .soul-rescan-inner {
@@ -2281,19 +2292,19 @@ section:last-of-type {
 }
 
 .soul-rescan-icon {
-    color: var(--c-warning);
+    color: var(--c-blood);
     font-size: 1rem;
 }
 
 .soul-rescan-text, .soul-rescan-text-en {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-warning);
+    color: var(--c-blood);
     letter-spacing: 0.05em;
 }
 
 .soul-rescan-text-en {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     font-size: 0.62rem;
 }
 
@@ -2303,12 +2314,12 @@ section:last-of-type {
 }
 
 /* ============================================
-   15. THE KENNEL — Channel System
+   15. THE KENNEL
    ============================================ */
 .kennel-intro, .kennel-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -2334,36 +2345,36 @@ section:last-of-type {
 }
 
 .kennel-channel:hover {
-    border-color: var(--c-border-bright);
+    border-color: var(--c-border-blood);
     background: var(--c-surface-hover);
     z-index: 2;
 }
 
 .kc-glyph {
     font-size: 1.8rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     margin-bottom: 12px;
 }
 
 .kc-name {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    color: var(--c-primary);
-    letter-spacing: 0.03em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 
 .kc-cn {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 12px;
 }
 
 .kc-desc {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
     padding-bottom: 12px;
     margin-bottom: 12px;
@@ -2382,7 +2393,7 @@ section:last-of-type {
 }
 
 .kc-stat-val {
-    color: var(--c-primary);
+    color: var(--c-blood);
     font-weight: 500;
 }
 
@@ -2398,8 +2409,9 @@ section:last-of-type {
     border-radius: 50%;
 }
 
+/* Active channel — toxic green (online) */
 .kc-dot-active {
-    background: var(--c-primary);
+    background: var(--c-toxic);
     animation: navDotPulse 2s infinite;
 }
 
@@ -2410,16 +2422,16 @@ section:last-of-type {
 .kc-activity span:last-child {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
 }
 
 /* ============================================
-   16. ARTIFACT ROOM — Vault Display
+   16. ARTIFACT ROOM
    ============================================ */
 .artifact-intro, .artifact-intro-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
@@ -2431,7 +2443,7 @@ section:last-of-type {
 }
 
 .artifact-room {
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
 }
 
@@ -2447,7 +2459,7 @@ section:last-of-type {
 .ar-portrait {
     width: 56px;
     height: 56px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2457,7 +2469,7 @@ section:last-of-type {
 
 .ar-portrait-glyph {
     font-size: 1.5rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .ar-creature-info {
@@ -2467,21 +2479,21 @@ section:last-of-type {
 .ar-id {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.05em;
 }
 
 .ar-name {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    color: var(--c-secondary);
-    letter-spacing: 0.03em;
+    color: var(--c-bone);
+    letter-spacing: 0.05em;
 }
 
 .ar-species {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
 }
 
 .ar-tags {
@@ -2494,7 +2506,7 @@ section:last-of-type {
 .ar-tags span {
     font-family: var(--font-mono);
     font-size: 0.55rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     padding: 1px 5px;
     border: 1px solid var(--c-border);
 }
@@ -2502,17 +2514,17 @@ section:last-of-type {
 .ar-observe-btn {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     letter-spacing: 0.08em;
     padding: 6px 14px;
-    border: 1px solid var(--c-primary-dim);
+    border: 1px solid var(--c-blood-dim);
     transition: all 0.2s ease;
 }
 
 .ar-observe-btn:hover {
-    background: var(--c-primary);
-    color: var(--c-bg);
-    border-color: var(--c-primary);
+    background: var(--c-blood);
+    color: var(--c-bone);
+    border-color: var(--c-blood);
 }
 
 .ar-room-grid {
@@ -2556,13 +2568,13 @@ section:last-of-type {
 
 .ar-work-glyph {
     font-size: 1rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .ar-work-name {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .ar-work-type {
@@ -2588,20 +2600,20 @@ section:last-of-type {
 }
 
 .ar-di-glyph {
-    color: var(--c-primary);
+    color: var(--c-blood);
     font-size: 0.9rem;
 }
 
 .ar-di-name {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .ar-di-now {
     font-family: var(--font-mono);
     font-size: 0.55rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     margin-left: auto;
 }
 
@@ -2625,9 +2637,9 @@ section:last-of-type {
 }
 
 .ar-fs-val {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1.5rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .ar-fs-label {
@@ -2639,7 +2651,7 @@ section:last-of-type {
 }
 
 /* ============================================
-   17. FUTURE — Roadmap Terminal
+   17. FUTURE
    ============================================ */
 .future-content {
     margin-bottom: 32px;
@@ -2648,20 +2660,20 @@ section:last-of-type {
 .future-lead, .future-lead-en, .future-desc, .future-desc-en {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.03em;
     line-height: 1.8;
 }
 
-.future-lead-en { color: var(--c-primary); }
-.future-desc { color: var(--c-secondary-dim); }
+.future-lead-en { color: var(--c-blood); }
+.future-desc { color: var(--c-bone-dim); }
 .future-desc-en { color: var(--c-muted); }
 
 .future-roadmap {
     display: flex;
     align-items: stretch;
     gap: 0;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
 }
 
 .roadmap-phase {
@@ -2677,40 +2689,40 @@ section:last-of-type {
 
 .roadmap-line {
     width: 1px;
-    background: var(--c-border-bright);
+    background: var(--c-border-blood);
 }
 
 .rp-num {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 2rem;
-    color: var(--c-primary-dim);
-    letter-spacing: 0.03em;
+    color: var(--c-blood-dim);
+    letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 
 .rp-title {
     font-family: var(--font-display);
     font-size: 1.2rem;
-    color: var(--c-primary);
-    letter-spacing: 0.04em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
     margin-bottom: 8px;
 }
 
 .rp-desc {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
 }
 
 /* ============================================
-   18. FOOTER — System Footer
+   18. FOOTER
    ============================================ */
 #footer {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 48px 24px 24px;
-    border-top: 1px solid var(--c-border-bright);
+    border-top: 1px solid var(--c-border-blood);
     background: var(--c-bg-elevated);
 }
 
@@ -2729,12 +2741,12 @@ section:last-of-type {
 .fm-line, .fm-line-en, .fm-final, .fm-final-en {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
 }
 
 .fm-emphasis {
-    color: var(--c-primary);
+    color: var(--c-blood);
     font-size: 0.8rem;
 }
 
@@ -2744,7 +2756,7 @@ section:last-of-type {
 }
 
 .fm-final {
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     margin-top: 8px;
 }
 
@@ -2770,8 +2782,8 @@ section:last-of-type {
 .fc-title {
     font-family: var(--font-display);
     font-size: 1rem;
-    color: var(--c-primary);
-    letter-spacing: 0.05em;
+    color: var(--c-blood);
+    letter-spacing: 0.06em;
     margin-bottom: 4px;
 }
 
@@ -2784,7 +2796,7 @@ section:last-of-type {
 .fc-links a {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.03em;
 }
 
@@ -2807,7 +2819,7 @@ section:last-of-type {
 }
 
 .fb-mark {
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 .fb-sep {
@@ -2825,14 +2837,15 @@ section:last-of-type {
     gap: 6px;
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.08em;
 }
 
+/* Footer system online dot — toxic green */
 .fb-dot {
     width: 6px;
     height: 6px;
-    background: var(--c-primary);
+    background: var(--c-toxic);
     border-radius: 50%;
     animation: navDotPulse 2s infinite;
 }
@@ -2866,7 +2879,7 @@ section:last-of-type {
         0deg,
         rgba(0, 0, 0, 0) 0px,
         rgba(0, 0, 0, 0) 2px,
-        rgba(183, 168, 74, 0.03) 3px,
+        rgba(242, 242, 240, 0.025) 3px,
         rgba(0, 0, 0, 0) 4px
     );
 }
@@ -2889,23 +2902,23 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
     padding: 8px 14px;
-    border: 1px solid var(--c-warning-dim);
+    border: 1px solid var(--c-blood-dim);
     background: var(--c-bg-elevated);
     transition: all 0.2s ease;
 }
 
 .soul-overlay-close:hover {
-    background: var(--c-warning);
-    border-color: var(--c-warning);
+    background: var(--c-blood);
+    border-color: var(--c-blood);
 }
 
 .soul-overlay-close:hover span {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .soul-overlay-close span:first-child {
     font-size: 1.2rem;
-    color: var(--c-warning);
+    color: var(--c-blood);
     line-height: 1;
     transition: color 0.2s ease;
 }
@@ -2913,7 +2926,7 @@ section:last-of-type {
 .soul-close-label {
     font-family: var(--font-mono);
     font-size: 0.55rem;
-    color: var(--c-warning-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.1em;
     margin-top: 2px;
     transition: color 0.2s ease;
@@ -2931,7 +2944,7 @@ section:last-of-type {
 }
 
 .soul-intro-content {
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     padding: 0;
 }
@@ -2947,20 +2960,20 @@ section:last-of-type {
 
 .soul-warning-icon {
     font-size: 1.5rem;
-    color: var(--c-warning);
+    color: var(--c-blood);
 }
 
 .soul-warning-text h3 {
     font-family: var(--font-display);
     font-size: 1.5rem;
-    color: var(--c-primary);
-    letter-spacing: 0.04em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
 }
 
 .soul-warning-sub {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
 }
 
 .soul-intro-body {
@@ -2970,13 +2983,13 @@ section:last-of-type {
 .soul-intro-line, .soul-intro-line-cn {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.03em;
     margin-bottom: 4px;
 }
 
 .soul-intro-line-cn {
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     font-size: 0.68rem;
     margin-bottom: 16px;
 }
@@ -3003,9 +3016,9 @@ section:last-of-type {
 }
 
 .soul-stat-num {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1.8rem;
-    color: var(--c-primary);
+    color: var(--c-blood);
     line-height: 1;
 }
 
@@ -3037,20 +3050,20 @@ section:last-of-type {
 .soul-rule-num {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
 }
 
 .soul-rule-text {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     flex: 1;
 }
 
 .soul-rule-cn {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
 }
 
 .soul-intro-disclaimer {
@@ -3058,20 +3071,20 @@ section:last-of-type {
     flex-direction: column;
     gap: 2px;
     padding: 10px;
-    border: 1px solid var(--c-warning-dim);
-    background: rgba(178, 58, 50, 0.05);
+    border: 1px solid var(--c-blood-dim);
+    background: rgba(177, 18, 38, 0.04);
     margin-bottom: 16px;
 }
 
 .soul-intro-disclaimer span {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-warning);
+    color: var(--c-blood);
     letter-spacing: 0.03em;
 }
 
 .soul-disclaimer-cn {
-    color: var(--c-secondary-dim) !important;
+    color: var(--c-bone-dim) !important;
     font-size: 0.58rem !important;
 }
 
@@ -3080,40 +3093,40 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
     padding: 14px 24px;
-    border: 1px solid var(--c-primary);
+    border: 1px solid var(--c-blood);
     background: var(--c-bg);
     width: 100%;
     transition: all 0.2s ease;
 }
 
 .soul-begin-btn:hover {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .soul-begin-btn:hover .soul-begin-en,
 .soul-begin-btn:hover .soul-begin-cn,
 .soul-begin-btn:hover .soul-begin-arrow {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .soul-begin-en {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1.1rem;
-    color: var(--c-primary);
-    letter-spacing: 0.06em;
+    color: var(--c-blood);
+    letter-spacing: 0.1em;
     transition: color 0.2s ease;
 }
 
 .soul-begin-cn {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-top: 2px;
     transition: color 0.2s ease;
 }
 
 .soul-begin-arrow {
-    color: var(--c-primary);
+    color: var(--c-blood);
     margin-left: 8px;
     transition: color 0.2s ease;
 }
@@ -3132,7 +3145,7 @@ section:last-of-type {
 
 .soul-q-progress-fill {
     height: 100%;
-    background: var(--c-primary);
+    background: var(--c-blood);
     width: 0;
     transition: width 0.3s ease;
 }
@@ -3145,34 +3158,34 @@ section:last-of-type {
 .soul-q-chapter, .soul-q-counter {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: var(--c-primary-dim);
+    color: var(--c-blood-dim);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .soul-q-counter {
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .soul-q-card {
     padding: 24px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     margin-bottom: 16px;
 }
 
 .soul-q-number {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 1.5rem;
-    color: var(--c-primary-dim);
-    letter-spacing: 0.05em;
+    color: var(--c-blood-dim);
+    letter-spacing: 0.08em;
     margin-bottom: 12px;
 }
 
 .soul-q-text {
     font-family: var(--font-body);
     font-size: 1rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     line-height: 1.6;
     margin-bottom: 4px;
 }
@@ -3180,7 +3193,7 @@ section:last-of-type {
 .soul-q-text-cn {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 20px;
 }
 
@@ -3201,19 +3214,19 @@ section:last-of-type {
     transition: all 0.15s ease;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     letter-spacing: 0.02em;
 }
 
 .soul-q-options .soul-option:hover {
-    border-color: var(--c-primary-dim);
+    border-color: var(--c-blood-dim);
     background: var(--c-surface-hover);
 }
 
 .soul-q-options .soul-option.selected {
-    border-color: var(--c-primary);
-    background: rgba(183, 168, 74, 0.08);
-    color: var(--c-primary);
+    border-color: var(--c-blood);
+    background: rgba(177, 18, 38, 0.06);
+    color: var(--c-blood);
 }
 
 .soul-q-nav {
@@ -3225,7 +3238,7 @@ section:last-of-type {
 .soul-q-back {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     letter-spacing: 0.08em;
     padding: 6px 14px;
     border: 1px solid var(--c-border);
@@ -3234,8 +3247,8 @@ section:last-of-type {
 }
 
 .soul-q-back:hover {
-    border-color: var(--c-primary-dim);
-    color: var(--c-primary);
+    border-color: var(--c-blood-dim);
+    color: var(--c-blood);
 }
 
 .soul-q-dots {
@@ -3251,11 +3264,11 @@ section:last-of-type {
 }
 
 .soul-q-dot.active {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .soul-q-dot.completed {
-    background: var(--c-primary-dim);
+    background: var(--c-blood-dim);
 }
 
 /* Phase 3: Analyzing */
@@ -3274,16 +3287,16 @@ section:last-of-type {
 }
 
 .soul-eye-svg ellipse {
-    stroke: var(--c-primary) !important;
+    stroke: var(--c-blood) !important;
 }
 
 .soul-eye-svg circle[fill="#9B111E"],
 .soul-eye-svg circle[fill="none"] {
-    stroke: var(--c-primary) !important;
+    stroke: var(--c-blood) !important;
 }
 
 #soul-eye-pupil {
-    fill: var(--c-primary) !important;
+    fill: var(--c-blood) !important;
 }
 
 .soul-eye-svg circle[fill="#050505"] {
@@ -3291,21 +3304,21 @@ section:last-of-type {
 }
 
 .soul-eye-svg circle[fill]:last-child {
-    fill: var(--c-primary) !important;
+    fill: var(--c-blood) !important;
 }
 
 .soul-analyzing-text {
     font-family: var(--font-display);
     font-size: 1.5rem;
-    color: var(--c-primary);
-    letter-spacing: 0.04em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 
 .soul-analyzing-sub {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 24px;
 }
 
@@ -3323,12 +3336,14 @@ section:last-of-type {
     overflow: hidden;
 }
 
+/* Analyzing bar fill — toxic green (scanning) */
 .soul-bar-fill {
     display: block;
     height: 100%;
-    background: var(--c-primary);
+    background: var(--c-toxic);
     width: 0;
     animation: soulBarFill 2s ease-in-out infinite;
+    box-shadow: 0 0 6px rgba(57, 255, 20, 0.3);
 }
 
 @keyframes soulBarFill {
@@ -3341,7 +3356,7 @@ section:last-of-type {
 .soul-card-result {
     width: 100%;
     max-width: 600px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-surface);
     padding: 24px;
     margin-bottom: 20px;
@@ -3360,7 +3375,7 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
     padding: 12px;
-    border: 1px solid var(--c-border-bright);
+    border: 1px solid var(--c-border-blood);
     background: var(--c-bg-elevated);
     transition: all 0.2s ease;
 }
@@ -3370,25 +3385,25 @@ section:last-of-type {
 }
 
 .soul-result-btn:hover {
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .soul-result-btn:hover span {
-    color: var(--c-bg);
+    color: var(--c-bone);
 }
 
 .soul-result-btn span:first-child {
-    font-family: var(--font-display);
+    font-family: var(--font-industrial);
     font-size: 0.9rem;
-    color: var(--c-primary);
-    letter-spacing: 0.06em;
+    color: var(--c-blood);
+    letter-spacing: 0.1em;
     transition: color 0.2s ease;
 }
 
 .soul-result-btn-cn {
     font-family: var(--font-mono);
     font-size: 0.55rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-top: 2px;
     transition: color 0.2s ease;
 }
@@ -3397,22 +3412,22 @@ section:last-of-type {
 .soul-card-result .soul-archetype-name {
     font-family: var(--font-display);
     font-size: 1.8rem;
-    color: var(--c-primary);
-    letter-spacing: 0.03em;
+    color: var(--c-blood);
+    letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 
 .soul-card-result .soul-archetype-cn {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 16px;
 }
 
 .soul-card-result .soul-archetype-desc {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--c-secondary-dim);
+    color: var(--c-bone-dim);
     margin-bottom: 16px;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--c-border);
@@ -3441,13 +3456,13 @@ section:last-of-type {
 
 .soul-card-result .soul-trait-bar-fill {
     height: 100%;
-    background: var(--c-primary);
+    background: var(--c-blood);
 }
 
 .soul-card-result .soul-trait-name {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    color: var(--c-secondary);
+    color: var(--c-bone);
     display: flex;
     justify-content: space-between;
 }
@@ -3467,11 +3482,11 @@ section:last-of-type {
 }
 
 .soul-card-result .soul-match-name {
-    color: var(--c-secondary);
+    color: var(--c-bone);
 }
 
 .soul-card-result .soul-match-pct {
-    color: var(--c-primary);
+    color: var(--c-blood);
 }
 
 /* ============================================
@@ -3571,12 +3586,12 @@ section:last-of-type {
     }
 
     .btn-primary, .btn-secondary {
-        border: 1px solid var(--c-border-bright);
+        border: 1px solid var(--c-border-blood);
         border-bottom: none;
     }
 
     .btn-secondary {
-        border-left: 1px solid var(--c-border-bright);
+        border-left: 1px solid var(--c-border-blood);
     }
 
     .creatures-grid,
