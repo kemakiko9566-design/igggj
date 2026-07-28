@@ -629,13 +629,12 @@
                 btn.textContent = 'ACCEPTED \u2713';
                 btn.style.color = '#39FF14';
                 btn.style.borderColor = '#1E7D0A';
-                btn.style.cursor = 'default';
-            } else {
-                btn.setAttribute('data-mission', missionIdText);
-                btn.addEventListener('click', function () {
-                    openContractDetail(missionIdText, titleText, titleEnText, dangerText, rewardText, skills, patronText, statusText);
-                });
+                btn.style.cursor = 'pointer';
             }
+            btn.setAttribute('data-mission', missionIdText);
+            btn.addEventListener('click', function () {
+                openContractDetail(missionIdText, titleText, titleEnText, dangerText, rewardText, skills, patronText, statusText);
+            });
         });
 
         // 3. "SACRIFICE ARTIFACT" button (DNA section)
@@ -726,6 +725,12 @@
             regBtn.addEventListener('click', openRegistration);
 
             navStatus.appendChild(regBtn);
+        }
+
+        // 9. Hero "REGISTER" button
+        var heroRegBtn = document.getElementById('hero-register-btn');
+        if (heroRegBtn) {
+            heroRegBtn.addEventListener('click', openRegistration);
         }
 
         console.log('%c\u25a3 FUNCTIONAL MODULE — ALL BUTTONS WIRED', 'color: #39FF14; font-size: 11px; font-family: monospace;');

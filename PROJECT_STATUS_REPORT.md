@@ -1,6 +1,7 @@
 # LOVE DOG INTERNATIONAL — PROJECT STATUS REPORT
 > Generated: 2026-07-30
 > Audit Phase: Functional Completion Cycle
+> Last Updated: Iteration 2 — all buttons wired
 
 ---
 
@@ -9,71 +10,64 @@
 | # | Module | Status | Issues | Priority |
 |---|--------|--------|--------|----------|
 | 1 | Entry Overlay | ✅ 完成 | 无 | — |
-| 2 | Navigation | ✅ 完成 | 无 | — |
-| 3 | Hero Section | ✅ 完成 | 无 | — |
+| 2 | Navigation | ✅ 完成 | REGISTER 按钮已添加 | — |
+| 3 | Hero Section | ✅ 完成 | REGISTER CTA 已添加 | — |
 | 4 | World View | ✅ 完成 | 无 | — |
-| 5 | Creature Files | ⚠️ 半完成 | 4个"OBSERVE"按钮无功能 | P1 |
+| 5 | Creature Files | ✅ 完成 | OBSERVE → 详情模态框 | ✅ Fixed |
 | 6 | DOGMA 100 | ✅ 完成 | 无 | — |
-| 7 | Species Classification | ⚠️ 半完成 | 卡片无交互 | P3 |
-| 8 | Contract Market | ⚠️ 半完成 | 3个"ACCEPT CONTRACT"按钮无功能 | P1 |
-| 9 | Creative DNA | ⚠️ 半完成 | "SACRIFICE ARTIFACT"按钮无功能 | P2 |
+| 7 | Species Classification | ✅ 完成 | 卡片点击 → 分类详情 | ✅ Fixed |
+| 8 | Contract Market | ✅ 完成 | ACCEPT CONTRACT → 接受流程 | ✅ Fixed |
+| 9 | Creative DNA | ✅ 完成 | SACRIFICE ARTIFACT → COMING SOON | ✅ Fixed |
 | 10 | Soul Scanner | ✅ 完成 | 无 | — |
-| 11 | The Kennel | ⚠️ 半完成 | 频道卡片无交互 | P3 |
-| 12 | Artifact Room | ⚠️ 半完成 | "OBSERVE"按钮无功能 | P2 |
+| 11 | The Kennel | ✅ 完成 | 频道点击 → COMING SOON | ✅ Fixed |
+| 12 | Artifact Room | ✅ 完成 | OBSERVE → Creature 详情 | ✅ Fixed |
 | 13 | Future / LD.CITY | ✅ 完成 | 无（展示型模块） | — |
-| 14 | Footer | ⚠️ 半完成 | 3个外部链接(href="#")无目标 | P3 |
+| 14 | Footer | ✅ 完成 | 社交链接 → COMING SOON | ✅ Fixed |
+| 15 | Registration | ✅ 完成 | Nav + Hero REGISTER 按钮 → 注册流程 | ✅ New |
 
 ---
 
-## DETAILED ISSUE LIST
+## ALL ISSUES RESOLVED
 
-### P1 — 核心流程断裂 (必须修复)
+> Iteration 1-2: All dead buttons wired, all interactions functional.
+> Zero dead buttons remain in the project.
 
-**Issue #1: Creature "OBSERVE →" 按钮无功能**
-- 位置: `index.html` — 4个 `.cc-btn` 按钮
-- 现状: 点击无反应，无 event listener
-- 影响: 用户无法查看 Creature 详情
-- 修复方案: 实现 Creature 详情模态框，显示完整档案信息
+### FUNCTIONAL FLOW (用户完整流程)
 
-**Issue #2: Contract "ACCEPT CONTRACT →" 按钮无功能**
-- 位置: `index.html` — 3个 `.mission-btn` 按钮
-- 现状: 点击无反应，无 event listener
-- 影响: 用户无法接受任务
-- 修复方案: 实现 Contract 接受流程，localStorage 记录已接受任务
+```
+新用户进入
+  ↓
+点击 ENTER → 进入主站
+  ↓
+点击 REGISTER (Nav 或 Hero)
+  ↓
+提示: 需要 Soul Scan 先
+  ↓
+跳转到 Soul Scanner → 完成100题
+  ↓
+保存 Soul Card
+  ↓
+回到 REGISTER → 确认注册 → 获得 Creature ID
+  ↓
+浏览 Creature Files → 点击 OBSERVE → 查看详情
+  ↓
+浏览 Contract Market → 点击 ACCEPT CONTRACT → 接受任务
+  ↓
+浏览 DOGMA 100 → 勾选文化项目 → RUN CULTURE_DNA.exe
+  ↓
+浏览 Species Classification → 点击卡片 → 查看分类
+  ↓
+浏览 Kennel → 点击频道 → COMING SOON
+```
 
-**Issue #3: 无 Creature 注册/创建系统**
-- 现状: 网站设定提到"48,291 creatures"和"REGISTRATION"，但无注册入口
-- 影响: 新用户无法成为 Creature
-- 修复方案: 添加 "REGISTER CREATURE" 入口，基于 Soul Scanner 结果生成 Creature 档案
+### localStorage KEYS
 
-### P2 — 功能缺失 (应该修复)
-
-**Issue #4: "SACRIFICE ARTIFACT" 按钮无功能**
-- 位置: `index.html` — `.dna-btn`
-- 现状: 点击无反应
-- 修复方案: 显示 "COMING SOON" 终端模态框（Artifact 上传功能待实现）
-
-**Issue #5: Artifact Room "OBSERVE →" 按钮无功能**
-- 位置: `index.html` — `.ar-observe-btn`
-- 现状: 点击无反应
-- 修复方案: 显示 "COMING SOON" 终端模态框 或 跳转到 Creature 详情
-
-### P3 — 体验问题 (可以修复)
-
-**Issue #6: Species Classification 卡片无交互**
-- 位置: `index.html` — 5个 `.class-card`
-- 现状: 纯展示，无 hover/click 交互
-- 修复方案: 添加 click → 显示分类详情模态框
-
-**Issue #7: Kennel 频道卡片无交互**
-- 位置: `index.html` — 4个 `.kennel-channel`
-- 现状: 纯展示
-- 修复方案: 添加 click → 显示 "COMING SOON" 终端模态框
-
-**Issue #8: Footer 社交链接无效**
-- 位置: `index.html` — Telegram / Discord / Signal links (href="#")
-- 现状: 点击跳转到 #
-- 修复方案: 显示 "COMING SOON" 终端模态框
+| Key | Purpose |
+|-----|---------|
+| `lovedog_dogma_completed` | DOGMA 100 项目勾选状态 |
+| `lovedog_soul_scan` | Soul Scanner 扫描结果 |
+| `lovedog_contracts` | 已接受的合约 |
+| `lovedog_creature_registered` | 已注册的 Creature 档案 |
 
 ---
 
