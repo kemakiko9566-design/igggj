@@ -1,6 +1,6 @@
 /* ============================================
-   LOVE DOG INTERNATIONAL — DECAY ENGINE (Subtle)
-   Digital Decay as 10% accent, not primary visual
+   LOVE DOG INTERNATIONAL — VAULT TERMINAL EFFECTS
+   CRT / Glitch / Data Decay — 10% accent on 90% stable UI
    ============================================ */
 
 (function () {
@@ -14,14 +14,13 @@
         var glitchElements = document.querySelectorAll('[data-glitch]');
         if (!glitchElements.length) return;
 
-        var glitchChars = '░▒▓█▀▄■□◆◇│║╣╗╔╚╝▲▼';
+        var glitchChars = '░▒▓█▀▄■□◆◇│║╣╗╔╚╝▲▼01';
         var originalTexts = [];
 
         glitchElements.forEach(function(el, i) {
             originalTexts[i] = el.getAttribute('data-glitch') || el.textContent;
         });
 
-        // Rare random glitch — every 8-15 seconds, brief
         function randomGlitch() {
             var idx = Math.floor(Math.random() * glitchElements.length);
             var el = glitchElements[idx];
@@ -42,7 +41,7 @@
                 }
             }
             targetLine.textContent = corrupted;
-            targetLine.style.color = '#8B1A1A';
+            targetLine.style.color = '#B23A32';
 
             setTimeout(function() {
                 targetLine.textContent = targetText;
@@ -68,14 +67,18 @@
             '> CREATURE DETECTED',
             '> ARCHIVE SYNCED',
             '> DATA INTEGRITY: 63%',
-            '> SCANNING...'
+            '> SCANNING...',
+            '> MEMORY OK',
+            '> DATABASE CONNECTED',
+            '> VAULT-OS RUNNING',
+            '> WARNING: SIGNAL DEGRADED'
         ];
 
         function createGhost() {
             if (document.hidden) return;
 
             var ghost = document.createElement('div');
-            ghost.style.cssText = 'position:fixed;bottom:20px;left:20px;font-family:JetBrains Mono,monospace;font-size:10px;color:#4A4845;letter-spacing:0.15em;z-index:8500;pointer-events:none;opacity:0;transition:opacity 1s ease;text-transform:uppercase;';
+            ghost.style.cssText = 'position:fixed;bottom:20px;left:20px;font-family:IBM Plex Mono,monospace;font-size:10px;color:#4A4940;letter-spacing:0.15em;z-index:8500;pointer-events:none;opacity:0;transition:opacity 1s ease;text-transform:uppercase;';
             ghost.textContent = messages[Math.floor(Math.random() * messages.length)];
             document.body.appendChild(ghost);
 
@@ -108,7 +111,7 @@
         cards.forEach(function(card) {
             card.addEventListener('mouseenter', function() {
                 if (Math.random() > 0.7) {
-                    this.style.borderColor = '#3A3A3A';
+                    this.style.borderColor = '#B7A84A';
                     var self = this;
                     setTimeout(function() {
                         self.style.borderColor = '';
@@ -128,13 +131,13 @@
         cards.forEach(function(card) {
             card.addEventListener('mouseenter', function() {
                 var scan = document.createElement('div');
-                scan.style.cssText = 'position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#C4A35A,transparent);opacity:0;pointer-events:none;transition:top 0.6s ease,opacity 0.3s ease;z-index:5;';
+                scan.style.cssText = 'position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#B7A84A,transparent);opacity:0;pointer-events:none;transition:top 0.6s ease,opacity 0.3s ease;z-index:5;';
                 this.style.position = 'relative';
                 this.style.overflow = 'hidden';
                 this.appendChild(scan);
 
                 requestAnimationFrame(function() {
-                    scan.style.opacity = '0.4';
+                    scan.style.opacity = '0.5';
                     scan.style.top = '100%';
                 });
 
@@ -150,7 +153,6 @@
        5. INIT — Only after main site is visible
        ============================================ */
     function init() {
-        // Wait for main site to be visible
         var checkVisible = setInterval(function() {
             var mainSite = document.getElementById('main-site');
             if (mainSite && !mainSite.classList.contains('hidden')) {

@@ -13,33 +13,36 @@
 
     const hasGSAP = typeof gsap !== 'undefined';
 
-    // Enter button click handler — elegant fade transition
+    // Enter button click handler — terminal boot transition
     function enterSite() {
         var archive = document.getElementById('entry-archive');
 
         if (hasGSAP) {
             const tl = gsap.timeline();
 
-            // Fade out archive content
-            tl.to(archive, { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' })
+            // CRT power-off effect
+            tl.to(archive, { opacity: 0, scale: 0.98, filter: 'brightness(3)', duration: 0.15, ease: 'power2.in' })
               .to(overlay, {
                   opacity: 0,
-                  duration: 0.6,
+                  scaleY: 0.01,
+                  transformOrigin: 'center',
+                  filter: 'brightness(5) blur(2px)',
+                  duration: 0.4,
                   ease: 'power2.inOut',
                   onComplete: function() {
                       overlay.style.display = 'none';
                       mainSite.classList.remove('hidden');
                       initMainSite();
                   }
-              }, '-=0.2');
+              }, '-=0.05');
         } else {
-            overlay.style.transition = 'opacity 0.6s ease';
+            overlay.style.transition = 'opacity 0.4s ease';
             overlay.style.opacity = '0';
             setTimeout(() => {
                 overlay.style.display = 'none';
                 mainSite.classList.remove('hidden');
                 initMainSite();
-            }, 600);
+            }, 400);
         }
     }
 
@@ -186,15 +189,15 @@
                 const portrait = this.querySelector('.cc-portrait');
                 if (portrait && hasGSAP) {
                     gsap.fromTo(portrait,
-                        { boxShadow: '0 0 0 rgba(139, 0, 0, 0)' },
-                        { boxShadow: '0 0 20px rgba(139, 0, 0, 0.3)', duration: 0.3 }
+                        { boxShadow: '0 0 0 rgba(183, 168, 74, 0)' },
+                        { boxShadow: '0 0 12px rgba(183, 168, 74, 0.3)', duration: 0.3 }
                     );
                 }
             });
             card.addEventListener('mouseleave', function() {
                 const portrait = this.querySelector('.cc-portrait');
                 if (portrait && hasGSAP) {
-                    gsap.to(portrait, { boxShadow: '0 0 0 rgba(139, 0, 0, 0)', duration: 0.3 });
+                    gsap.to(portrait, { boxShadow: '0 0 0 rgba(183, 168, 74, 0)', duration: 0.3 });
                 }
             });
         });
@@ -220,8 +223,8 @@
             setInterval(function() {
                 if (Math.random() > 0.7) {
                     gsap.fromTo(heroTitle,
-                        { x: -3, filter: 'hue-rotate(20deg)' },
-                        { x: 0, filter: 'hue-rotate(0deg)', duration: 0.1, repeat: 2, yoyo: true }
+                        { x: -2, filter: 'hue-rotate(15deg) brightness(1.3)' },
+                        { x: 0, filter: 'hue-rotate(0deg) brightness(1)', duration: 0.1, repeat: 2, yoyo: true }
                     );
                 }
             }, 3000);
@@ -246,11 +249,11 @@
             navLinks.forEach(link => {
                 const href = link.getAttribute('href');
                 if (href === '#' + current) {
-                    link.style.color = 'var(--c-bone)';
-                    link.style.borderBottom = '1px solid var(--c-accent)';
+                    link.style.color = 'var(--c-primary)';
+                    link.style.background = 'var(--c-surface)';
                 } else {
                     link.style.color = '';
-                    link.style.borderBottom = '';
+                    link.style.background = '';
                 }
             });
         }
@@ -273,9 +276,9 @@
         if (navStatusText) {
             const messages = [
                 'SYS: ONLINE',
-                'SCAN: ACTIVE',
+                'DB: ACTIVE',
                 'NET: SECURE',
-                'LD: MONITORING'
+                'SCAN: RUNNING'
             ];
             let msgIndex = 0;
             setInterval(function() {
@@ -292,16 +295,15 @@
         document.querySelectorAll('.mission-card').forEach(card => {
             card.addEventListener('mouseenter', function() {
                 if (hasGSAP) {
-                    const border = this.style;
                     gsap.fromTo(this,
-                        { boxShadow: '0 0 0 rgba(139, 0, 0, 0)' },
-                        { boxShadow: '0 0 30px rgba(139, 0, 0, 0.2)', duration: 0.3 }
+                        { boxShadow: '0 0 0 rgba(183, 168, 74, 0)' },
+                        { boxShadow: '0 0 20px rgba(183, 168, 74, 0.15)', duration: 0.3 }
                     );
                 }
             });
             card.addEventListener('mouseleave', function() {
                 if (hasGSAP) {
-                    gsap.to(this, { boxShadow: '0 0 0 rgba(139, 0, 0, 0)', duration: 0.3 });
+                    gsap.to(this, { boxShadow: '0 0 0 rgba(183, 168, 74, 0)', duration: 0.3 });
                 }
             });
         });
@@ -321,15 +323,15 @@
 
         function triggerDogMode() {
             const flash = document.createElement('div');
-            flash.style.cssText = 'position:fixed;inset:0;background:rgba(139,0,0,0.15);z-index:9999;pointer-events:none;animation:dogFlash 0.5s ease-out forwards;';
+            flash.style.cssText = 'position:fixed;inset:0;background:rgba(183,168,74,0.15);z-index:9999;pointer-events:none;animation:dogFlash 0.5s ease-out forwards;';
             const style = document.createElement('style');
             style.textContent = '@keyframes dogFlash{0%{opacity:1}100%{opacity:0}}';
             document.head.appendChild(style);
             document.body.appendChild(flash);
 
             const msg = document.createElement('div');
-            msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;font-family:Cormorant Garamond,serif;font-size:42px;color:#C4A35A;font-style:italic;text-shadow:0 0 20px rgba(196,163,90,0.3);pointer-events:none;letter-spacing:0.05em;';
-            msg.textContent = '⚑ GOOD DOG';
+            msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;font-family:Bebas Neue,sans-serif;font-size:56px;color:#B7A84A;letter-spacing:0.08em;pointer-events:none;';
+            msg.textContent = '▣ GOOD DOG';
             document.body.appendChild(msg);
 
             if (hasGSAP) {
@@ -466,8 +468,8 @@
                 // Visual feedback
                 if (hasGSAP) {
                     gsap.fromTo(item,
-                        { backgroundColor: 'rgba(139, 0, 0, 0.2)' },
-                        { backgroundColor: 'rgba(139, 0, 0, 0.05)', duration: 0.5 }
+                        { backgroundColor: 'rgba(183, 168, 74, 0.2)' },
+                        { backgroundColor: 'rgba(183, 168, 74, 0.05)', duration: 0.5 }
                     );
                 }
             }
@@ -681,8 +683,8 @@
 
             // Console easter egg
             console.log('%c🧬 CULTURE DNA ANALYZED', 'color: #39FF14; font-size: 14px; font-weight: bold;');
-            console.log('%cArchetype: ' + archetype.name, 'color: #9B111E; font-size: 12px;');
-            console.log('%cCompletion: ' + progress.grandTotal + '/' + progress.grandAll, 'color: #D8D2C4; font-size: 11px;');
+            console.log('%cArchetype: ' + archetype.name, 'color: #B7A84A; font-size: 12px;');
+            console.log('%cCompletion: ' + progress.grandTotal + '/' + progress.grandAll, 'color: #D8CC8A; font-size: 11px;');
         }
 
         // Attach analyze button handler
@@ -696,9 +698,9 @@
         // We need to make sure it's included. The updateNavActive function
         // queries all section[id] elements, so DOGMA is automatically included.
 
-        console.log('%c⚑ LOVE DOG INTERNATIONAL', 'color: #C4A35A; font-size: 18px; font-weight: bold; font-family: serif;');
-        console.log('%cUnderground Archive System // Est. 1999', 'color: #8A8580; font-size: 11px; font-family: monospace;');
-        console.log('%cHint: type "DOG" on your keyboard...', 'color: #C4A35A; font-size: 10px; font-family: monospace;');
+        console.log('%c▣ LOVE DOG INTERNATIONAL', 'color: #B7A84A; font-size: 18px; font-weight: bold; font-family: monospace;');
+        console.log('%cVault-OS v7.92 // NODE 07 // Est. 1999', 'color: #D8CC8A; font-size: 11px; font-family: monospace;');
+        console.log('%cHint: type "DOG" on your keyboard...', 'color: #B7A84A; font-size: 10px; font-family: monospace;');
     }
 
 })();
