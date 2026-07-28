@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVE DOG INTERNATIONAL — The Global Underground Talent Network</title>
+    <meta name="description" content="LD.INTL // PIXEL UNDERGROUND NETWORK // EST. 1999 // CREATURE DATABASE ACTIVE">
+
+    <!-- Fonts — Pixel / Terminal / Retro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- ENTRY OVERLAY — BIOS Boot Sequence           -->
+<!-- ============================================ -->
+<div id="entry-overlay">
+    <!-- Binary rain behind boot -->
+    <div class="boot-rain-bg"></div>
+
+    <!-- Pixel dog ASCII -->
+    <pre class="boot-pixel-dog" id="boot-pixel-dog">
+    __      _
+  o'')}____//
+   `_/      )
+   (_(_/-(_/
+    </pre>
+
+    <!-- Boot terminal -->
+    <div class="boot-terminal" id="boot-terminal">
+        <div class="boot-terminal-header">
+            <span class="boot-term-dot" style="background:#FF3344"></span>
+            <span class="boot-term-dot" style="background:#FFD166"></span>
+            <span class="boot-term-dot" style="background:#00FF41"></span>
+            <span class="boot-term-title">LOVE_DOG_OS // TERMINAL</span>
+        </div>
+        <div class="boot-terminal-body" id="boot-lines">
+            <!-- Populated by wasteland.js -->
+        </div>
+    </div>
+
+    <!-- Glitch welcome -->
+    <div class="boot-glitch-area" id="boot-glitch-area">
+        <div class="boot-glitch-text" id="boot-glitch"></div>
+        <div class="boot-welcome" id="boot-welcome">
+            <div class="boot-welcome-line">UNKNOWN CREATURE.</div>
+            <div class="boot-welcome-brand">LOVE DOG</div>
+            <div class="boot-welcome-brand-2">INTERNATIONAL</div>
+            <div class="boot-welcome-sub">UNDERGROUND.NODE // EST. 1999 // SYSTEM UNSTABLE</div>
+        </div>
+    </div>
+
+    <!-- Enter button -->
+    <button class="boot-enter-btn" id="boot-enter">
+        <span class="boot-enter-bracket">[</span>
+        <span class="boot-enter-text">ENTER THE UNDERGROUND</span>
+        <span class="boot-enter-bracket">]</span>
+        <span class="boot-enter-sub">进入地下世界</span>
+    </button>
+
+    <!-- Corner HUD -->
+    <div class="entry-hud entry-hud-tl">LD-OS v7.92.1999</div>
+    <div class="entry-hud entry-hud-tr">SECTOR 7G // CLEARANCE: NONE</div>
+    <div class="entry-hud entry-hud-bl">SIGNAL: <span class="hud-blink">UNSTABLE</span></div>
+    <div class="entry-hud entry-hud-br">EST. 1999 // REVIVED 2035</div>
+</div>
+
+<!-- ============================================ -->
+<!-- MAIN SITE                                     -->
+<!-- ============================================ -->
+<div id="main-site" class="hidden">
+
+    <!-- Noise + Scan Line Overlays -->
+    <div class="overlay-noise"></div>
+    <div class="overlay-scanlines"></div>
+    <div class="overlay-vignette"></div>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION                                    -->
+    <!-- ============================================ -->
+    <nav id="main-nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-mark">⚑</span>
+                <span class="nav-logo-text">LOVE DOG</span>
+                <span class="nav-logo-sub">INTL.</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#worldview" data-nav>ARCHIVE</a></li>
+                <li><a href="#dogma" data-nav>DOGMA</a></li>
+                <li><a href="#creatures" data-nav>CREATURES</a></li>
+                <li><a href="#classes" data-nav>CLASSES</a></li>
+                <li><a href="#contracts" data-nav>CONTRACTS</a></li>
+                <li><a href="#dna" data-nav>DNA</a></li>
+                <li><a href="#soul" data-nav>SOUL</a></li>
+                <li><a href="#kennel" data-nav>KENNEL</a></li>
+            </ul>
+            <div class="nav-status">
+                <span class="nav-status-dot"></span>
+                <span class="nav-status-text">SYS: ONLINE</span>
+            </div>
+        </div>
+        <div class="nav-scanline"></div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION                                  -->
+    <!-- ============================================ -->
+    <section id="hero" class="section-hero">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span class="hero-tag-bracket">[</span>
+                TRANSMISSION 00.001
+                <span class="hero-tag-bracket">]</span>
+            </div>
+            <h1 class="hero-title" data-glitch="LOVE DOG INTERNATIONAL">
+                <span class="hero-title-line">LOVE DOG</span>
+                <span class="hero-title-line hero-title-line-2">INTERNATIONAL</span>
+            </h1>
+            <div class="hero-subtitle">
+                <p class="hero-sub-en">PIXEL UNDERGROUND NETWORK</p>
+                <p class="hero-sub-cn">地下节点网络</p>
+            </div>
+            <div class="hero-year">1999</div>
+            <div class="hero-desc">
+                <p>CREATURE DATABASE // ACTIVE</p>
+                <p class="hero-desc-en">NODE: 48,291 CREATURES // 37% DATA CORRUPTED // SYSTEM: UNSTABLE</p>
+            </div>
+            <div class="hero-cta-group">
+                <a href="#worldview" class="btn-primary" data-nav>
+                    <span class="btn-text">RELEASE CREATURE</span>
+                    <span class="btn-sub">释放个体</span>
+                </a>
+                <a href="#contracts" class="btn-secondary" data-nav>
+                    <span class="btn-text">VIEW CONTRACTS</span>
+                    <span class="btn-sub">查看契约</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>SCROLL TO DESCEND</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- WORLD VIEW — The Collapse of 2035            -->
+    <!-- ============================================ -->
+    <section id="worldview" class="section-worldview">
+        <div class="section-header">
+            <span class="section-num">// 001</span>
+            <h2 class="section-title">SYSTEM LOG</h2>
+            <span class="section-cn">系统日志</span>
+        </div>
+
+        <div class="worldview-content">
+            <div class="worldview-narrative">
+                <div class="wv-year-marker">
+                    <span class="wv-year">1999</span>
+                    <div class="wv-year-line"></div>
+                </div>
+
+                <div class="wv-text-block" data-reveal>
+                    <p class="wv-lead">> LOG_ENTRY: 1999.03.15</p>
+                    <p class="wv-lead-en">> NODE ESTABLISHED. LD.INTL ONLINE.</p>
+                </div>
+
+                <div class="wv-text-block" data-reveal>
+                    <p>> 2035.01.01 — CAREER SYSTEM: OFFLINE</p>
+                    <p class="wv-text-en">> CREDENTIAL DATABASE: CORRUPTED // CLASSIFICATION PROTOCOL: FAILED</p>
+                </div>
+
+                <div class="wv-creatures-list" data-reveal>
+                    <div class="wv-creature-type">
+                        <span class="wv-ct-icon">▲</span>
+                        <span class="wv-ct-text">独立艺术家 / Independent Artists</span>
+                    </div>
+                    <div class="wv-creature-type">
+                        <span class="wv-ct-icon">◆</span>
+                        <span class="wv-ct-text">AI创作者 / AI Creators</span>
+                    </div>
+                    <div class="wv-creature-type">
+                        <span class="wv-ct-icon">●</span>
+                        <span class="wv-ct-text">地下音乐人 / Underground Musicians</span>
+                    </div>
+                    <div class="wv-creature-type">
+                        <span class="wv-ct-icon">■</span>
+                        <span class="wv-ct-text">游戏开发者 / Game Developers</span>
+                    </div>
+                    <div class="wv-creature-type">
+                        <span class="wv-ct-icon">✦</span>
+                        <span class="wv-ct-text">另类设计师 / Alternative Designers</span>
+                    </div>
+                </div>
+
+                <div class="wv-text-block wv-conclusion" data-reveal>
+                    <p class="wv-lead">> UNCLASSIFIED ENTITIES DETECTED:</p>
+                    <p class="wv-lead-en">> SCANNING... 48,291 CREATURES FOUND</p>
+                </div>
+            </div>
+
+            <!-- Manifesto box -->
+            <div class="wv-manifesto" data-reveal>
+                <div class="manifesto-header">
+                    <span class="manifesto-stamp">CLASSIFIED</span>
+                    <span class="manifesto-id">DOC-LD-001</span>
+                </div>
+                <div class="manifesto-body">
+                    <p class="manifesto-quote">
+                        > CLASSIFICATION PROTOCOL: FAILED
+                    </p>
+                    <p class="manifesto-quote-en">
+                        > STANDARD ANSWERS: REJECTED
+                    </p>
+                    <p class="manifesto-quote manifesto-quote-final">
+                        > WRONG ANSWERS: ARCHIVED
+                    </p>
+                    <p class="manifesto-quote-en manifesto-quote-final-en">
+                        > UNCLASSIFIED ENTITIES: ACCEPTED
+                    </p>
+                </div>
+                <div class="manifesto-footer">
+                    <span>— LD.FOUNDATION</span>
+                    <span class="manifesto-seal">⚑ SEALED</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CREATURE FILE SYSTEM                          -->
+    <!-- ============================================ -->
+    <section id="creatures" class="section-creatures">
+        <div class="section-header">
+            <span class="section-num">// 002</span>
+            <h2 class="section-title">CREATURE FILES</h2>
+            <span class="section-cn">生物档案</span>
+        </div>
+
+        <div class="creatures-intro" data-reveal>
+            <p>> CREATURE DATABASE — ACCESS GRANTED</p>
+            <p class="creatures-intro-en">> 4 FILES DISPLAYED / 48,287 FILES HIDDEN / CLEARANCE: GUEST</p>
+        </div>
+
+        <div class="creatures-grid">
+
+            <!-- Creature Card 1 -->
+            <div class="creature-card" data-reveal data-creature>
+                <div class="creature-card-header">
+                    <span class="cc-label">CREATURE ID</span>
+                    <span class="cc-id">LD-039281</span>
+                </div>
+                <div class="creature-card-body">
+                    <div class="cc-portrait">
+                        <div class="cc-portrait-glyph">⚙</div>
+                        <div class="cc-portrait-scan"></div>
+                    </div>
+                    <div class="cc-info">
+                        <div class="cc-row"><span class="cc-key">NAME</span><span class="cc-val">KEMA</span></div>
+                        <div class="cc-row"><span class="cc-key">SPECIES</span><span class="cc-val">Industrial Designer</span></div>
+                        <div class="cc-row"><span class="cc-key">ORIGIN</span><span class="cc-val">China</span></div>
+                        <div class="cc-row"><span class="cc-key">CLASS</span><span class="cc-val cc-val-class">Mechanical Dreamer</span></div>
+                        <div class="cc-row"><span class="cc-key">THREAT LEVEL</span><span class="cc-val cc-val-threat">Creative</span></div>
+                        <div class="cc-row"><span class="cc-key">STATUS</span><span class="cc-val cc-val-status"><span class="status-dot status-searching"></span>Searching</span></div>
+                    </div>
+                </div>
+                <div class="creature-card-footer">
+                    <button class="cc-btn">OBSERVE →</button>
+                    <span class="cc-blood">BLOOD ACCEPTED: 247</span>
+                </div>
+            </div>
+
+            <!-- Creature Card 2 -->
+            <div class="creature-card" data-reveal data-creature>
+                <div class="creature-card-header">
+                    <span class="cc-label">CREATURE ID</span>
+                    <span class="cc-id">LD-071604</span>
+                </div>
+                <div class="creature-card-body">
+                    <div class="cc-portrait">
+                        <div class="cc-portrait-glyph">🦇</div>
+                        <div class="cc-portrait-scan"></div>
+                    </div>
+                    <div class="cc-info">
+                        <div class="cc-row"><span class="cc-key">NAME</span><span class="cc-val">NOCTURNE</span></div>
+                        <div class="cc-row"><span class="cc-key">SPECIES</span><span class="cc-val">Sound Architect</span></div>
+                        <div class="cc-row"><span class="cc-key">ORIGIN</span><span class="cc-val">Germany</span></div>
+                        <div class="cc-row"><span class="cc-key">CLASS</span><span class="cc-val cc-val-class">Night Producer</span></div>
+                        <div class="cc-row"><span class="cc-key">THREAT LEVEL</span><span class="cc-val cc-val-threat">Volatile</span></div>
+                        <div class="cc-row"><span class="cc-key">STATUS</span><span class="cc-val cc-val-status"><span class="status-dot status-active"></span>On Mission</span></div>
+                    </div>
+                </div>
+                <div class="creature-card-footer">
+                    <button class="cc-btn">OBSERVE →</button>
+                    <span class="cc-blood">BLOOD ACCEPTED: 1,892</span>
+                </div>
+            </div>
+
+            <!-- Creature Card 3 -->
+            <div class="creature-card" data-reveal data-creature>
+                <div class="creature-card-header">
+                    <span class="cc-label">CREATURE ID</span>
+                    <span class="cc-id">LD-020557</span>
+                </div>
+                <div class="creature-card-body">
+                    <div class="cc-portrait">
+                        <div class="cc-portrait-glyph">🧬</div>
+                        <div class="cc-portrait-scan"></div>
+                    </div>
+                    <div class="cc-info">
+                        <div class="cc-row"><span class="cc-key">NAME</span><span class="cc-val">VOID-7</span></div>
+                        <div class="cc-row"><span class="cc-key">SPECIES</span><span class="cc-val">AI Whisperer</span></div>
+                        <div class="cc-row"><span class="cc-key">ORIGIN</span><span class="cc-val">Unknown</span></div>
+                        <div class="cc-row"><span class="cc-key">CLASS</span><span class="cc-val cc-val-class">Digital Alchemist</span></div>
+                        <div class="cc-row"><span class="cc-key">THREAT LEVEL</span><span class="cc-val cc-val-threat">Extreme</span></div>
+                        <div class="cc-row"><span class="cc-key">STATUS</span><span class="cc-val cc-val-status"><span class="status-dot status-dormant"></span>Dormant</span></div>
+                    </div>
+                </div>
+                <div class="creature-card-footer">
+                    <button class="cc-btn">OBSERVE →</button>
+                    <span class="cc-blood">BLOOD ACCEPTED: 5,104</span>
+                </div>
+            </div>
+
+            <!-- Creature Card 4 -->
+            <div class="creature-card" data-reveal data-creature>
+                <div class="creature-card-header">
+                    <span class="cc-label">CREATURE ID</span>
+                    <span class="cc-id">LD-054830</span>
+                </div>
+                <div class="creature-card-body">
+                    <div class="cc-portrait">
+                        <div class="cc-portrait-glyph">🩸</div>
+                        <div class="cc-portrait-scan"></div>
+                    </div>
+                    <div class="cc-info">
+                        <div class="cc-row"><span class="cc-key">NAME</span><span class="cc-val">SCARLET</span></div>
+                        <div class="cc-row"><span class="cc-key">SPECIES</span><span class="cc-val">Visual Predator</span></div>
+                        <div class="cc-row"><span class="cc-key">ORIGIN</span><span class="cc-val">Japan</span></div>
+                        <div class="cc-row"><span class="cc-key">CLASS</span><span class="cc-val cc-val-class">Blood Artist</span></div>
+                        <div class="cc-row"><span class="cc-key">THREAT LEVEL</span><span class="cc-val cc-val-threat">Creative</span></div>
+                        <div class="cc-row"><span class="cc-key">STATUS</span><span class="cc-val cc-val-status"><span class="status-dot status-searching"></span>Searching</span></div>
+                    </div>
+                </div>
+                <div class="creature-card-footer">
+                    <button class="cc-btn">OBSERVE →</button>
+                    <span class="cc-blood">BLOOD ACCEPTED: 893</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- DOGMA 100 — Cultural Initiation               -->
+    <!-- ============================================ -->
+    <section id="dogma" class="section-dogma">
+        <div class="section-header">
+            <span class="section-num">// 003</span>
+            <h2 class="section-title">DOGMA 100</h2>
+            <span class="section-cn">文化档案</span>
+        </div>
+
+        <div class="dogma-intro" data-reveal>
+            <p class="dogma-tagline">CULTURE ARCHIVE // PROTOCOL 100</p>
+            <p>> 400 FILES RECOVERED FROM CORRUPTED SECTOR</p>
+            <p class="dogma-intro-en">> BOOKS: 100 / MUSIC: 100 / FILMS: 100 / RITUALS: 100 / STATUS: PARTIALLY RECOVERED</p>
+        </div>
+
+        <!-- Progress Dashboard -->
+        <div class="dogma-dashboard" data-reveal>
+            <div class="dd-overall">
+                <div class="dd-overall-circle">
+                    <svg viewBox="0 0 120 120" class="dd-progress-ring">
+                        <circle class="dd-ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="dd-ring-fill" id="dd-ring" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="dd-overall-text">
+                        <span class="dd-overall-num" id="dd-total">0</span>
+                        <span class="dd-overall-label">/ 400</span>
+                        <span class="dd-overall-sub">RITUALS COMPLETE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dd-categories">
+                <div class="dd-cat" data-cat="books">
+                    <div class="dd-cat-header">
+                        <span class="dd-cat-glyph">📚</span>
+                        <span class="dd-cat-name">BOOKS</span>
+                    </div>
+                    <div class="dd-cat-bar"><div class="dd-cat-fill" id="dd-fill-books"></div></div>
+                    <div class="dd-cat-stats">
+                        <span class="dd-cat-num" id="dd-num-books">0</span>
+                        <span class="dd-cat-total">/ 100</span>
+                    </div>
+                    <span class="dd-cat-label">知识血统 / Knowledge Bloodline</span>
+                </div>
+                <div class="dd-cat" data-cat="music">
+                    <div class="dd-cat-header">
+                        <span class="dd-cat-glyph">🎵</span>
+                        <span class="dd-cat-name">MUSIC</span>
+                    </div>
+                    <div class="dd-cat-bar"><div class="dd-cat-fill" id="dd-fill-music"></div></div>
+                    <div class="dd-cat-stats">
+                        <span class="dd-cat-num" id="dd-num-music">0</span>
+                        <span class="dd-cat-total">/ 100</span>
+                    </div>
+                    <span class="dd-cat-label">灵魂频率 / Soul Frequency</span>
+                </div>
+                <div class="dd-cat" data-cat="movies">
+                    <div class="dd-cat-header">
+                        <span class="dd-cat-glyph">🎬</span>
+                        <span class="dd-cat-name">MOVIES</span>
+                    </div>
+                    <div class="dd-cat-bar"><div class="dd-cat-fill" id="dd-fill-movies"></div></div>
+                    <div class="dd-cat-stats">
+                        <span class="dd-cat-num" id="dd-num-movies">0</span>
+                        <span class="dd-cat-total">/ 100</span>
+                    </div>
+                    <span class="dd-cat-label">视觉记忆 / Visual Memory</span>
+                </div>
+                <div class="dd-cat" data-cat="experiences">
+                    <div class="dd-cat-header">
+                        <span class="dd-cat-glyph">🩸</span>
+                        <span class="dd-cat-name">EXPERIENCES</span>
+                    </div>
+                    <div class="dd-cat-bar"><div class="dd-cat-fill" id="dd-fill-experiences"></div></div>
+                    <div class="dd-cat-stats">
+                        <span class="dd-cat-num" id="dd-num-experiences">0</span>
+                        <span class="dd-cat-total">/ 100</span>
+                    </div>
+                    <span class="dd-cat-label">人生仪式 / Life Rituals</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="dogma-tabs" data-reveal>
+            <button class="dogma-tab active" data-tab="books">
+                <span class="dt-glyph">📚</span>
+                <span class="dt-name">BOOKS</span>
+                <span class="dt-count" id="tab-count-books">0/100</span>
+            </button>
+            <button class="dogma-tab" data-tab="music">
+                <span class="dt-glyph">🎵</span>
+                <span class="dt-name">MUSIC</span>
+                <span class="dt-count" id="tab-count-music">0/100</span>
+            </button>
+            <button class="dogma-tab" data-tab="movies">
+                <span class="dt-glyph">🎬</span>
+                <span class="dt-name">MOVIES</span>
+                <span class="dt-count" id="tab-count-movies">0/100</span>
+            </button>
+            <button class="dogma-tab" data-tab="experiences">
+                <span class="dt-glyph">🩸</span>
+                <span class="dt-name">EXPERIENCES</span>
+                <span class="dt-count" id="tab-count-experiences">0/100</span>
+            </button>
+        </div>
+
+        <!-- Tab Content: BOOKS -->
+        <div class="dogma-panel active" id="panel-books" data-reveal>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🦇</span> GOTHIC LITERATURE <span class="dsc-cn">哥特血统</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="b1"><div class="di-check">☑</div><div class="di-content"><div class="di-name">德古拉 <span class="di-en">Dracula</span></div><div class="di-author">Bram Stoker</div></div><div class="di-num">001</div></div>
+                    <div class="dogma-item" data-id="b2"><div class="di-check">☑</div><div class="di-content"><div class="di-name">弗兰肯斯坦 <span class="di-en">Frankenstein</span></div><div class="di-author">Mary Shelley</div></div><div class="di-num">002</div></div>
+                    <div class="dogma-item" data-id="b3"><div class="di-check">☑</div><div class="di-content"><div class="di-name">道林·格雷的画像 <span class="di-en">The Picture of Dorian Gray</span></div><div class="di-author">Oscar Wilde</div></div><div class="di-num">003</div></div>
+                    <div class="dogma-item" data-id="b4"><div class="di-check">☑</div><div class="di-content"><div class="di-name">呼啸山庄 <span class="di-en">Wuthering Heights</span></div><div class="di-author">Emily Brontë</div></div><div class="di-num">004</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🧠</span> SUBCULTURE THEORY <span class="dsc-cn">反文化理论</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="b5"><div class="di-check">☑</div><div class="di-content"><div class="di-name">亚文化：风格的意义 <span class="di-en">Subculture: The Meaning of Style</span></div><div class="di-author">Dick Hebdige</div></div><div class="di-num">005</div></div>
+                    <div class="dogma-item" data-id="b6"><div class="di-check">☑</div><div class="di-content"><div class="di-name">景观社会 <span class="di-en">The Society of the Spectacle</span></div><div class="di-author">Guy Debord</div></div><div class="di-num">006</div></div>
+                    <div class="dogma-item" data-id="b7"><div class="di-check">☑</div><div class="di-content"><div class="di-name">规训与惩罚 <span class="di-en">Discipline and Punish</span></div><div class="di-author">Michel Foucault</div></div><div class="di-num">007</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🕯</span> DARK PHILOSOPHY <span class="dsc-cn">黑暗哲学</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="b8"><div class="di-check">☑</div><div class="di-content"><div class="di-name">存在主义是一种人道主义 <span class="di-en">Existentialism is a Humanism</span></div><div class="di-author">Jean-Paul Sartre</div></div><div class="di-num">008</div></div>
+                    <div class="dogma-item" data-id="b9"><div class="di-check">☑</div><div class="di-content"><div class="di-name">查拉图斯特拉如是说 <span class="di-en">Thus Spoke Zarathustra</span></div><div class="di-author">Friedrich Nietzsche</div></div><div class="di-num">009</div></div>
+                    <div class="dogma-item" data-id="b10"><div class="di-check">☑</div><div class="di-content"><div class="di-name">局外人 <span class="di-en">The Stranger</span></div><div class="di-author">Albert Camus</div></div><div class="di-num">010</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">👁</span> SCI-FI / DYSTOPIA <span class="dsc-cn">科幻/反乌托邦</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="b11"><div class="di-check">☑</div><div class="di-content"><div class="di-name">1984</div><div class="di-author">George Orwell</div></div><div class="di-num">011</div></div>
+                    <div class="dogma-item" data-id="b12"><div class="di-check">☑</div><div class="di-content"><div class="di-name">美丽新世界 <span class="di-en">Brave New World</span></div><div class="di-author">Aldous Huxley</div></div><div class="di-num">012</div></div>
+                    <div class="dogma-item" data-id="b13"><div class="di-check">☑</div><div class="di-content"><div class="di-name">神经漫游者 <span class="di-en">Neuromancer</span></div><div class="di-author">William Gibson</div></div><div class="di-num">013</div></div>
+                    <div class="dogma-item" data-id="b14"><div class="di-check">☑</div><div class="di-content"><div class="di-name">仿生人会梦见电子羊吗 <span class="di-en">Do Androids Dream of Electric Sheep?</span></div><div class="di-author">Philip K. Dick</div></div><div class="di-num">014</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: MUSIC -->
+        <div class="dogma-panel" id="panel-music">
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🦇</span> GOTH / DARKWAVE <span class="dsc-cn">哥特/暗潮</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="m1"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Bela Lugosi's Dead</div><div class="di-author">Bauhaus — 哥特音乐起源</div></div><div class="di-num">001</div></div>
+                    <div class="dogma-item" data-id="m2"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Floodland</div><div class="di-author">The Sisters of Mercy</div></div><div class="di-num">002</div></div>
+                    <div class="dogma-item" data-id="m3"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Unknown Pleasures</div><div class="di-author">Joy Division</div></div><div class="di-num">003</div></div>
+                    <div class="dogma-item" data-id="m4"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Juju</div><div class="di-author">Siouxsie and the Banshees</div></div><div class="di-num">004</div></div>
+                    <div class="dogma-item" data-id="m5"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Disintegration</div><div class="di-author">The Cure</div></div><div class="di-num">005</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">⚙</span> INDUSTRIAL <span class="dsc-cn">机械血统</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="m6"><div class="di-check">☑</div><div class="di-content"><div class="di-name">The Downward Spiral</div><div class="di-author">Nine Inch Nails</div></div><div class="di-num">006</div></div>
+                    <div class="dogma-item" data-id="m7"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Psalm 69</div><div class="di-author">Ministry</div></div><div class="di-num">007</div></div>
+                    <div class="dogma-item" data-id="m8"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Too Dark Park</div><div class="di-author">Skinny Puppy</div></div><div class="di-num">008</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🖤</span> ALTERNATIVE <span class="dsc-cn">另类</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="m9"><div class="di-check">☑</div><div class="di-content"><div class="di-name">OK Computer</div><div class="di-author">Radiohead</div></div><div class="di-num">009</div></div>
+                    <div class="dogma-item" data-id="m10"><div class="di-check">☑</div><div class="di-content"><div class="di-name">In Utero</div><div class="di-author">Nirvana</div></div><div class="di-num">010</div></div>
+                    <div class="dogma-item" data-id="m11"><div class="di-check">☑</div><div class="di-content"><div class="di-name">Violator</div><div class="di-author">Depeche Mode</div></div><div class="di-num">011</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: MOVIES -->
+        <div class="dogma-panel" id="panel-movies">
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🩸</span> HORROR ARCHIVE <span class="dsc-cn">恐怖片档案</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="v1"><div class="di-check">☑</div><div class="di-content"><div class="di-name">闪灵 <span class="di-en">The Shining</span></div><div class="di-author">Stanley Kubrick · 1980</div></div><div class="di-num">001</div></div>
+                    <div class="dogma-item" data-id="v2"><div class="di-check">☑</div><div class="di-content"><div class="di-name">异形 <span class="di-en">Alien</span></div><div class="di-author">Ridley Scott · 1979</div></div><div class="di-num">002</div></div>
+                    <div class="dogma-item" data-id="v3"><div class="di-check">☑</div><div class="di-content"><div class="di-name">驱魔人 <span class="di-en">The Exorcist</span></div><div class="di-author">William Friedkin · 1973</div></div><div class="di-num">003</div></div>
+                    <div class="dogma-item" data-id="v4"><div class="di-check">☑</div><div class="di-content"><div class="di-name">遗传厄运 <span class="di-en">Hereditary</span></div><div class="di-author">Ari Aster · 2018</div></div><div class="di-num">004</div></div>
+                    <div class="dogma-item" data-id="v5"><div class="di-check">☑</div><div class="di-content"><div class="di-name">仲夏魇 <span class="di-en">Midsommar</span></div><div class="di-author">Ari Aster · 2019</div></div><div class="di-num">005</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🦇</span> GOTHIC CINEMA <span class="dsc-cn">哥特电影</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="v6"><div class="di-check">☑</div><div class="di-content"><div class="di-name">乌鸦 <span class="di-en">The Crow</span></div><div class="di-author">Alex Proyas · 1994</div></div><div class="di-num">006</div></div>
+                    <div class="dogma-item" data-id="v7"><div class="di-check">☑</div><div class="di-content"><div class="di-name">剪刀手爱德华 <span class="di-en">Edward Scissorhands</span></div><div class="di-author">Tim Burton · 1990</div></div><div class="di-num">007</div></div>
+                    <div class="dogma-item" data-id="v8"><div class="di-check">☑</div><div class="di-content"><div class="di-name">夜访吸血鬼 <span class="di-en">Interview with the Vampire</span></div><div class="di-author">Neil Jordan · 1994</div></div><div class="di-num">008</div></div>
+                    <div class="dogma-item" data-id="v9"><div class="di-check">☑</div><div class="di-content"><div class="di-name">吸血鬼诺斯费拉图 <span class="di-en">Nosferatu</span></div><div class="di-author">F.W. Murnau · 1922</div></div><div class="di-num">009</div></div>
+                    <div class="dogma-item" data-id="v10"><div class="di-check">☑</div><div class="di-content"><div class="di-name">圣鹿之死 <span class="di-en">The Killing of a Sacred Deer</span></div><div class="di-author">Yorgos Lanthimos · 2017</div></div><div class="di-num">010</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🧬</span> CULT FILM <span class="dsc-cn">邪典电影</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="v11"><div class="di-check">☑</div><div class="di-content"><div class="di-name">搏击俱乐部 <span class="di-en">Fight Club</span></div><div class="di-author">David Fincher · 1999</div></div><div class="di-num">011</div></div>
+                    <div class="dogma-item" data-id="v12"><div class="di-check">☑</div><div class="di-content"><div class="di-name">发条橙 <span class="di-en">A Clockwork Orange</span></div><div class="di-author">Stanley Kubrick · 1971</div></div><div class="di-num">012</div></div>
+                    <div class="dogma-item" data-id="v13"><div class="di-check">☑</div><div class="di-content"><div class="di-name">猜火车 <span class="di-en">Trainspotting</span></div><div class="di-author">Danny Boyle · 1996</div></div><div class="di-num">013</div></div>
+                    <div class="dogma-item" data-id="v14"><div class="di-check">☑</div><div class="di-content"><div class="di-name">低俗小说 <span class="di-en">Pulp Fiction</span></div><div class="di-author">Quentin Tarantino · 1994</div></div><div class="di-num">014</div></div>
+                    <div class="dogma-item" data-id="v15"><div class="di-check">☑</div><div class="di-content"><div class="di-name">穆赫兰道 <span class="di-en">Mulholland Drive</span></div><div class="di-author">David Lynch · 2001</div></div><div class="di-num">015</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: EXPERIENCES -->
+        <div class="dogma-panel" id="panel-experiences">
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🌲</span> NATURE EXPLORATION <span class="dsc-cn">自然探索</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="e1"><div class="di-check">☑</div><div class="di-content"><div class="di-name">凌晨三点独自走路听完整张专辑</div><div class="di-author">Walk alone at 3AM, listen to a full album</div></div><div class="di-num">001</div></div>
+                    <div class="dogma-item" data-id="e2"><div class="di-check">☑</div><div class="di-content"><div class="di-name">去废弃建筑外观察</div><div class="di-author">Observe an abandoned building from outside</div></div><div class="di-num">002</div></div>
+                    <div class="dogma-item" data-id="e3"><div class="di-check">☑</div><div class="di-content"><div class="di-name">拍一卷黑白胶片</div><div class="di-author">Shoot a roll of black & white film</div></div><div class="di-num">003</div></div>
+                    <div class="dogma-item" data-id="e4"><div class="di-check">☑</div><div class="di-content"><div class="di-name">看一次日出</div><div class="di-author">Watch a sunrise in complete silence</div></div><div class="di-num">004</div></div>
+                    <div class="dogma-item" data-id="e5"><div class="di-check">☑</div><div class="di-content"><div class="di-name">一个人旅行</div><div class="di-author">Travel somewhere alone, no plan</div></div><div class="di-num">005</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🎨</span> CREATOR TASKS <span class="dsc-cn">创造者任务</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="e6"><div class="di-check">☑</div><div class="di-content"><div class="di-name">做一个自己的Logo</div><div class="di-author">Design your own personal logo</div></div><div class="di-num">006</div></div>
+                    <div class="dogma-item" data-id="e7"><div class="di-check">☑</div><div class="di-content"><div class="di-name">设计一件衣服</div><div class="di-author">Design a piece of clothing</div></div><div class="di-num">007</div></div>
+                    <div class="dogma-item" data-id="e8"><div class="di-check">☑</div><div class="di-content"><div class="di-name">写一本私人日记</div><div class="di-author">Keep a private journal for 30 days</div></div><div class="di-num">008</div></div>
+                    <div class="dogma-item" data-id="e9"><div class="di-check">☑</div><div class="di-content"><div class="di-name">制作一个短片</div><div class="di-author">Make a short film, any length</div></div><div class="di-num">009</div></div>
+                    <div class="dogma-item" data-id="e10"><div class="di-check">☑</div><div class="di-content"><div class="di-name">发布一个没人理解的作品</div><div class="di-author">Release something nobody understands</div></div><div class="di-num">010</div></div>
+                </div>
+            </div>
+
+            <div class="dogma-subcategory">
+                <h4 class="dsc-title"><span class="dsc-glyph">🩸</span> DARK AESTHETIC TASKS <span class="dsc-cn">黑暗美学任务</span></h4>
+                <div class="dogma-items">
+                    <div class="dogma-item" data-id="e11"><div class="di-check">☑</div><div class="di-content"><div class="di-name">看100部恐怖电影</div><div class="di-author">Watch 100 horror films</div></div><div class="di-num">011</div></div>
+                    <div class="dogma-item" data-id="e12"><div class="di-check">☑</div><div class="di-content"><div class="di-name">收藏一个奇怪物件</div><div class="di-author">Collect a strange object that speaks to you</div></div><div class="di-num">012</div></div>
+                    <div class="dogma-item" data-id="e13"><div class="di-check">☑</div><div class="di-content"><div class="di-name">去地下Livehouse</div><div class="di-author">Attend an underground livehouse show</div></div><div class="di-num">013</div></div>
+                    <div class="dogma-item" data-id="e14"><div class="di-check">☑</div><div class="di-content"><div class="di-name">听一次实验音乐现场</div><div class="di-author">Experience an experimental music performance</div></div><div class="di-num">014</div></div>
+                    <div class="dogma-item" data-id="e15"><div class="di-check">☑</div><div class="di-content"><div class="di-name">参观墓园建筑艺术</div><div class="di-author">Study the architecture of a cemetery</div></div><div class="di-num">015</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Culture DNA Analysis -->
+        <div class="dogma-dna" id="dogma-dna-section" data-reveal>
+            <div class="dna-section-header">
+                <span class="dna-section-glyph">🧬</span>
+                <h3 class="dna-section-title">CULTURE_DNA.exe</h3>
+                <span class="dna-section-sub">文化基因分析程序</span>
+            </div>
+            <p class="dogma-dna-desc">> CULTURE_DNA.exe — RUN ANALYSIS ON COMPLETED RITUALS</p>
+            <p class="dogma-dna-desc-en">> OUTPUT: ARCHETYPE CLASSIFICATION + NEXT FILE RECOMMENDATION</p>
+            <button class="dogma-dna-btn" id="dogma-analyze-btn">
+                <span class="dda-text">RUN CULTURE_DNA.exe</span>
+                <span class="dda-sub">运行分析程序</span>
+            </button>
+
+            <div class="dogma-dna-result hidden" id="dogma-dna-result">
+                <div class="ddr-header">
+                    <span class="ddr-label">> CULTURE_DNA RESULT</span>
+                    <span class="ddr-date" id="ddr-date">SCAN: 2035.07.29</span>
+                </div>
+                <div class="ddr-archetype">
+                    <div class="ddr-archetype-label">> ARCHETYPE MATCHED</div>
+                    <div class="ddr-archetype-name" id="ddr-archetype">THE INDUSTRIAL ROMANTIC</div>
+                    <div class="ddr-archetype-cn" id="ddr-archetype-cn">工业浪漫主义者</div>
+                </div>
+                <div class="ddr-traits" id="ddr-traits">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="ddr-recommendations">
+                    <div class="ddr-rec-label">> NEXT FILES — RECOMMENDED</div>
+                    <div class="ddr-rec-list" id="ddr-recs">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PERSONALITY CLASSES                           -->
+    <!-- ============================================ -->
+    <section id="classes" class="section-classes">
+        <div class="section-header">
+            <span class="section-num">// 004</span>
+            <h2 class="section-title">SPECIES CLASSIFICATION</h2>
+            <span class="section-cn">人格分类</span>
+        </div>
+
+        <div class="classes-intro" data-reveal>
+            <p>> SPECIES CLASSIFICATION DATABASE</p>
+            <p class="classes-intro-en">> 5 ARCHETYPES INDEXED / ASSIGNMENT: AUTOMATIC ON REGISTRATION</p>
+        </div>
+
+        <div class="classes-grid">
+
+            <div class="class-card class-blood" data-reveal>
+                <div class="class-card-glyph">🩸</div>
+                <div class="class-card-name">THE BLOOD ARTIST</div>
+                <div class="class-card-cn">血液艺术家</div>
+                <div class="class-card-desc">> VISUAL / PAINTING / PHOTOGRAPHY</div>
+                <div class="class-card-tags">
+                    <span>Visual</span><span>Painting</span><span>Photography</span>
+                </div>
+            </div>
+
+            <div class="class-card class-machine" data-reveal>
+                <div class="class-card-glyph">⚙</div>
+                <div class="class-card-name">THE MACHINE WITCH</div>
+                <div class="class-card-cn">机械女巫</div>
+                <div class="class-card-desc">> HARDWARE / ROBOTICS / ENGINEERING</div>
+                <div class="class-card-tags">
+                    <span>Hardware</span><span>Robotics</span><span>Engineering</span>
+                </div>
+            </div>
+
+            <div class="class-card class-night" data-reveal>
+                <div class="class-card-glyph">🦇</div>
+                <div class="class-card-name">THE NIGHT PRODUCER</div>
+                <div class="class-card-cn">夜行制造者</div>
+                <div class="class-card-desc">> MUSIC / VIDEO / CULTURE</div>
+                <div class="class-card-tags">
+                    <span>Music</span><span>Video</span><span>Culture</span>
+                </div>
+            </div>
+
+            <div class="class-card class-digital" data-reveal>
+                <div class="class-card-glyph">🧬</div>
+                <div class="class-card-name">THE DIGITAL ALCHEMIST</div>
+                <div class="class-card-cn">数字炼金术士</div>
+                <div class="class-card-desc">> AI / CODE / GENERATIVE ART</div>
+                <div class="class-card-tags">
+                    <span>AI</span><span>Code</span><span>Generative Art</span>
+                </div>
+            </div>
+
+            <div class="class-card class-necro" data-reveal>
+                <div class="class-card-glyph">🕯</div>
+                <div class="class-card-name">THE STORY NECROMANCER</div>
+                <div class="class-card-cn">故事亡灵法师</div>
+                <div class="class-card-desc">> FILM / FICTION / WORLDBUILDING</div>
+                <div class="class-card-tags">
+                    <span>Film</span><span>Fiction</span><span>Worldbuilding</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CONTRACT MARKET                               -->
+    <!-- ============================================ -->
+    <section id="contracts" class="section-contracts">
+        <div class="section-header">
+            <span class="section-num">// 005</span>
+            <h2 class="section-title">CONTRACT MARKET</h2>
+            <span class="section-cn">契约市场</span>
+        </div>
+
+        <div class="contracts-intro" data-reveal>
+            <p>> CONTRACT BOARD — 3 ACTIVE FILES</p>
+            <p class="contracts-intro-en">> PATRONS: 3 / OPEN CONTRACTS: 3 / ACCESS LEVEL: GUEST</p>
+        </div>
+
+        <div class="contracts-grid">
+
+            <!-- Mission 1 -->
+            <div class="mission-card" data-reveal>
+                <div class="mission-header">
+                    <span class="mission-id">MISSION 00882</span>
+                    <span class="mission-status mission-open">OPEN</span>
+                </div>
+                <div class="mission-body">
+                    <h3 class="mission-title">寻找：未来感潮流品牌视觉设计</h3>
+                    <p class="mission-title-en">Futuristic Streetwear Brand Visual System</p>
+                    <div class="mission-meta">
+                        <div class="mission-meta-row">
+                            <span class="mm-key">DANGER</span>
+                            <span class="mm-stars">★★★<span class="mm-stars-empty">★★</span></span>
+                        </div>
+                        <div class="mission-meta-row">
+                            <span class="mm-key">REWARD</span>
+                            <span class="mm-val mm-reward">¥20,000</span>
+                        </div>
+                    </div>
+                    <div class="mission-reqs">
+                        <div class="req-label">REQUIRED SKILLS</div>
+                        <div class="req-tags">
+                            <span class="req-tag">Blender</span>
+                            <span class="req-tag">产品设计</span>
+                            <span class="req-tag">黑暗美学</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-footer">
+                    <span class="mission-patron">PATRON: GHOSTWEAR LTD.</span>
+                    <button class="mission-btn">ACCEPT CONTRACT →</button>
+                </div>
+            </div>
+
+            <!-- Mission 2 -->
+            <div class="mission-card" data-reveal>
+                <div class="mission-header">
+                    <span class="mission-id">MISSION 00891</span>
+                    <span class="mission-status mission-open">OPEN</span>
+                </div>
+                <div class="mission-body">
+                    <h3 class="mission-title">寻找：AI生成音乐专辑封面</h3>
+                    <p class="mission-title-en">AI-Generated Album Cover Series</p>
+                    <div class="mission-meta">
+                        <div class="mission-meta-row">
+                            <span class="mm-key">DANGER</span>
+                            <span class="mm-stars">★★★★<span class="mm-stars-empty">★</span></span>
+                        </div>
+                        <div class="mission-meta-row">
+                            <span class="mm-key">REWARD</span>
+                            <span class="mm-val mm-reward">¥45,000</span>
+                        </div>
+                    </div>
+                    <div class="mission-reqs">
+                        <div class="req-label">REQUIRED SKILLS</div>
+                        <div class="req-tags">
+                            <span class="req-tag">Midjourney</span>
+                            <span class="req-tag">Stable Diffusion</span>
+                            <span class="req-tag">专辑设计</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-footer">
+                    <span class="mission-patron">PATRON: NIGHT FREQUENCY</span>
+                    <button class="mission-btn">ACCEPT CONTRACT →</button>
+                </div>
+            </div>
+
+            <!-- Mission 3 -->
+            <div class="mission-card" data-reveal>
+                <div class="mission-header">
+                    <span class="mission-id">MISSION 00904</span>
+                    <span class="mission-status mission-urgent">URGENT</span>
+                </div>
+                <div class="mission-body">
+                    <h3 class="mission-title">寻找：独立游戏世界观构建</h3>
+                    <p class="mission-title-en">Indie Game Worldbuilding & Narrative</p>
+                    <div class="mission-meta">
+                        <div class="mission-meta-row">
+                            <span class="mm-key">DANGER</span>
+                            <span class="mm-stars">★★★★★</span>
+                        </div>
+                        <div class="mission-meta-row">
+                            <span class="mm-key">REWARD</span>
+                            <span class="mm-val mm-reward">¥120,000</span>
+                        </div>
+                    </div>
+                    <div class="mission-reqs">
+                        <div class="req-label">REQUIRED SKILLS</div>
+                        <div class="req-tags">
+                            <span class="req-tag">世界观</span>
+                            <span class="req-tag">叙事设计</span>
+                            <span class="req-tag">Lore</span>
+                            <span class="req-tag">反乌托邦</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-footer">
+                    <span class="mission-patron">PATRON: VOIDLINE STUDIOS</span>
+                    <button class="mission-btn">ACCEPT CONTRACT →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CREATIVE DNA                                  -->
+    <!-- ============================================ -->
+    <section id="dna" class="section-dna">
+        <div class="section-header">
+            <span class="section-num">// 006</span>
+            <h2 class="section-title">CREATIVE DNA</h2>
+            <span class="section-cn">创造DNA</span>
+        </div>
+
+        <div class="dna-intro" data-reveal>
+            <p>> NEURAL_SCAN COMPLETE — DISPLAYING RESULTS</p>
+            <p class="dna-intro-en">> SUBJECT: LD-039281 / TRAITS: 4 / MATCHES: 3</p>
+        </div>
+
+        <div class="dna-container">
+            <!-- DNA Visualization -->
+            <div class="dna-visual" data-reveal>
+                <div class="dna-helix">
+                    <div class="helix-strand helix-left"></div>
+                    <div class="helix-strand helix-right"></div>
+                    <div class="dna-bars">
+                        <div class="dna-bar" style="--bar-delay: 0s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.1s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.2s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.3s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.4s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.5s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.6s"></div>
+                        <div class="dna-bar" style="--bar-delay: 0.7s"></div>
+                    </div>
+                </div>
+                <div class="dna-scan-label">
+                    <span class="dna-scan-dot"></span>
+                    NEURAL SCAN COMPLETE
+                </div>
+            </div>
+
+            <!-- DNA Results -->
+            <div class="dna-results" data-reveal>
+                <div class="dna-result-header">
+                    <span class="dna-result-id">CREATURE: LD-039281</span>
+                    <span class="dna-result-date">SCAN: 2035.07.29</span>
+                </div>
+
+                <div class="dna-bars-section">
+                    <div class="dna-trait">
+                        <div class="dna-trait-header">
+                            <span class="dt-name">ENGINEER</span>
+                            <span class="dt-value">80%</span>
+                        </div>
+                        <div class="dt-bar"><div class="dt-bar-fill" data-fill="80"></div></div>
+                    </div>
+                    <div class="dna-trait">
+                        <div class="dna-trait-header">
+                            <span class="dt-name">REBEL</span>
+                            <span class="dt-value">65%</span>
+                        </div>
+                        <div class="dt-bar"><div class="dt-bar-fill" data-fill="65"></div></div>
+                    </div>
+                    <div class="dna-trait">
+                        <div class="dna-trait-header">
+                            <span class="dt-name">EXPLORER</span>
+                            <span class="dt-value">92%</span>
+                        </div>
+                        <div class="dt-bar"><div class="dt-bar-fill" data-fill="92"></div></div>
+                    </div>
+                    <div class="dna-trait">
+                        <div class="dna-trait-header">
+                            <span class="dt-name">DREAMER</span>
+                            <span class="dt-value">74%</span>
+                        </div>
+                        <div class="dt-bar"><div class="dt-bar-fill" data-fill="74"></div></div>
+                    </div>
+                </div>
+
+                <div class="dna-creation-style">
+                    <div class="dcs-label">> CREATION TYPE</div>
+                    <div class="dcs-value">Industrial Romanticism</div>
+                    <div class="dcs-sub">工业浪漫主义</div>
+                </div>
+
+                <div class="dna-similar">
+                    <div class="ds-label">> SIMILAR ENTITIES IN DATABASE</div>
+                    <div class="ds-list">
+                        <div class="ds-item">
+                            <span class="ds-name">Dieter Rams</span>
+                            <span class="ds-match">87% MATCH</span>
+                        </div>
+                        <div class="ds-item">
+                            <span class="ds-name">H.R. Giger</span>
+                            <span class="ds-match">71% MATCH</span>
+                        </div>
+                        <div class="ds-item">
+                            <span class="ds-name">Hayao Miyazaki</span>
+                            <span class="ds-match">64% MATCH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="dna-btn">
+                    <span>SACRIFICE ARTIFACT</span>
+                    <span class="dna-btn-sub">献祭遗物以分析</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SOUL SCANNER — Deep Personality Profiling     -->
+    <!-- ============================================ -->
+    <section id="soul" class="section-soul">
+        <div class="section-header">
+            <span class="section-num">// 007</span>
+            <h2 class="section-title glitch-text" data-text="SOUL SCANNER">SOUL SCANNER</h2>
+            <span class="section-cn">灵魂扫描</span>
+        </div>
+
+        <div class="soul-intro" data-reveal>
+            <p>> SOUL_SCANNER.exe — READY</p>
+            <p class="soul-intro-en">> DEPTH: 100 QUESTIONS / 10 MODULES / EST. RUNTIME: 15 MIN</p>
+        </div>
+
+        <div class="soul-desc-card" data-reveal>
+            <div class="soul-desc-header">
+                <span class="soul-desc-label">PERSONALITY_SCAN.exe</span>
+                <span class="soul-desc-version">v2.035</span>
+            </div>
+
+            <div class="soul-chapters-grid">
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">01</span>
+                    <span class="soul-ch-title">PERSONALITY CORE</span>
+                    <span class="soul-ch-cn">人格核心</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">02</span>
+                    <span class="soul-ch-title">EMOTIONAL BOND</span>
+                    <span class="soul-ch-cn">情感依恋</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">03</span>
+                    <span class="soul-ch-title">MASTER / DOG DYNAMIC</span>
+                    <span class="soul-ch-cn">关系动态</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">04</span>
+                    <span class="soul-ch-title">AESTHETIC DNA</span>
+                    <span class="soul-ch-cn">审美基因</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">05</span>
+                    <span class="soul-ch-title">CULTURE GENOME</span>
+                    <span class="soul-ch-cn">文化血统</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">06</span>
+                    <span class="soul-ch-title">CREATOR PROFILE</span>
+                    <span class="soul-ch-cn">创造者属性</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">07</span>
+                    <span class="soul-ch-title">LIFESTYLE PATTERN</span>
+                    <span class="soul-ch-cn">生活模式</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">08</span>
+                    <span class="soul-ch-title">VALUE SYSTEM</span>
+                    <span class="soul-ch-cn">价值系统</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">09</span>
+                    <span class="soul-ch-title">SHADOW SELF</span>
+                    <span class="soul-ch-cn">阴影人格</span>
+                </div>
+                <div class="soul-chapter-item">
+                    <span class="soul-ch-num">10</span>
+                    <span class="soul-ch-title">DEEP DIVE</span>
+                    <span class="soul-ch-cn">随机深挖</span>
+                </div>
+            </div>
+
+            <div class="soul-scan-cta">
+                <div class="soul-scan-info">
+                    <span class="soul-scan-stat"><strong>100</strong> QUESTIONS</span>
+                    <span class="soul-scan-sep">·</span>
+                    <span class="soul-scan-stat"><strong>10</strong> CHAPTERS</span>
+                    <span class="soul-scan-sep">·</span>
+                    <span class="soul-scan-stat"><strong>∞</strong> ARCHETYPES</span>
+                </div>
+                <button class="soul-scan-btn" id="soul-scan-trigger">
+                    <span class="soul-scan-btn-en">RUN SOUL_SCANNER.exe</span>
+                    <span class="soul-scan-btn-cn">运行扫描程序</span>
+                    <span class="soul-scan-btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Previous scan result (populated by JS) -->
+        <div class="soul-previous-result" id="soul-previous-result" style="display:none;"></div>
+
+        <!-- Rescan notice -->
+        <div class="soul-rescan-notice" id="soul-rescan-notice" style="display:none;">
+            <div class="soul-rescan-inner">
+                <span class="soul-rescan-icon">⟳</span>
+                <span class="soul-rescan-text">> RESCAN REQUIRED — DATA STALE</span>
+                <span class="soul-rescan-text-en">> LAST SCAN > 180 DAYS // SOUIL.CHANGES.DETECTED</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- THE KENNEL — Community                        -->
+    <!-- ============================================ -->
+    <section id="kennel" class="section-kennel">
+        <div class="section-header">
+            <span class="section-num">// 008</span>
+            <h2 class="section-title">THE KENNEL</h2>
+            <span class="section-cn">犬舍</span>
+        </div>
+
+        <div class="kennel-intro" data-reveal>
+            <p>> KENNEL.NODE — 4 CHANNELS ACTIVE</p>
+            <p class="kennel-intro-en">> GRAVEYARD / LABORATORY / STAGE / BLACK_MARKET</p>
+        </div>
+
+        <div class="kennel-grid">
+
+            <div class="kennel-channel" data-reveal>
+                <div class="kc-glyph">⚰</div>
+                <div class="kc-name">GRAVEYARD</div>
+                <div class="kc-cn">墓地</div>
+                <div class="kc-desc">> FAILED.WORKS — BURIAL PROTOCOL ACTIVE</div>
+                <div class="kc-stats">
+                    <span class="kc-stat"><span class="kc-stat-val">2,847</span> FAILED WORKS</span>
+                </div>
+                <div class="kc-activity">
+                    <span class="kc-dot kc-dot-active"></span>
+                    <span>3 creatures burying remains</span>
+                </div>
+            </div>
+
+            <div class="kennel-channel" data-reveal>
+                <div class="kc-glyph">⚗</div>
+                <div class="kc-name">LABORATORY</div>
+                <div class="kc-cn">实验室</div>
+                <div class="kc-desc">> EXPERIMENT.LOG — UNFINISHED IDEAS ARCHIVE</div>
+                <div class="kc-stats">
+                    <span class="kc-stat"><span class="kc-stat-val">1,204</span> EXPERIMENTS</span>
+                </div>
+                <div class="kc-activity">
+                    <span class="kc-dot kc-dot-active"></span>
+                    <span>17 creatures experimenting</span>
+                </div>
+            </div>
+
+            <div class="kennel-channel" data-reveal>
+                <div class="kc-glyph">🎭</div>
+                <div class="kc-name">STAGE</div>
+                <div class="kc-cn">舞台</div>
+                <div class="kc-desc">> AUDIO/VIDEO — LIVE BROADCAST NODE</div>
+                <div class="kc-stats">
+                    <span class="kc-stat"><span class="kc-stat-val">956</span> PERFORMANCES</span>
+                </div>
+                <div class="kc-activity">
+                    <span class="kc-dot kc-dot-active"></span>
+                    <span>5 creatures on stage now</span>
+                </div>
+            </div>
+
+            <div class="kennel-channel" data-reveal>
+                <div class="kc-glyph">☠</div>
+                <div class="kc-name">BLACK MARKET</div>
+                <div class="kc-cn">黑市</div>
+                <div class="kc-desc">> TRADE.NODE — ASSETS / MODELS / SOUNDS / MATERIALS</div>
+                <div class="kc-stats">
+                    <span class="kc-stat"><span class="kc-stat-val">4,521</span> ARTIFACTS</span>
+                </div>
+                <div class="kc-activity">
+                    <span class="kc-dot kc-dot-dormant"></span>
+                    <span>Market opens at midnight</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ARTIFACT ROOM — Creator Showcase              -->
+    <!-- ============================================ -->
+    <section id="artifact" class="section-artifact">
+        <div class="section-header">
+            <span class="section-num">// 009</span>
+            <h2 class="section-title">ARTIFACT ROOM</h2>
+            <span class="section-cn">遗物收藏室</span>
+        </div>
+
+        <div class="artifact-intro" data-reveal>
+            <p>> ARTIFACT_ROOM — FILE: LD-039281</p>
+            <p class="artifact-intro-en">> DISPLAYED: 3 ARTIFACTS / DESK: 3 ITEMS / STATUS: ACCESSIBLE</p>
+        </div>
+
+        <div class="artifact-room" data-reveal>
+            <div class="ar-creature-header">
+                <div class="ar-portrait">
+                    <div class="ar-portrait-glyph">⚙</div>
+                </div>
+                <div class="ar-creature-info">
+                    <div class="ar-id">LD-039281</div>
+                    <div class="ar-name">KEMA</div>
+                    <div class="ar-species">Industrial Designer · Mechanical Dreamer</div>
+                    <div class="ar-tags">
+                        <span>Blender</span><span>Rhino</span><span>Keyshot</span><span>黑暗美学</span>
+                    </div>
+                </div>
+                <button class="ar-observe-btn">OBSERVE →</button>
+            </div>
+
+            <div class="ar-room-grid">
+                <div class="ar-wall">
+                    <div class="ar-wall-label">// WALL — DISPLAYED WORKS</div>
+                    <div class="ar-works">
+                        <div class="ar-work-item">
+                            <div class="ar-work-glyph">▣</div>
+                            <div class="ar-work-name">VOID-01 Speaker</div>
+                            <div class="ar-work-type">Product Design</div>
+                        </div>
+                        <div class="ar-work-item">
+                            <div class="ar-work-glyph">◢</div>
+                            <div class="ar-work-name">FRACTURE Lamp</div>
+                            <div class="ar-work-type">Lighting Design</div>
+                        </div>
+                        <div class="ar-work-item">
+                            <div class="ar-work-glyph">◎</div>
+                            <div class="ar-work-name">BLOOD Engine</div>
+                            <div class="ar-work-type">Concept Art</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-desk">
+                    <div class="ar-desk-label">// DESK — CREATION PROCESS</div>
+                    <div class="ar-desk-items">
+                        <div class="ar-desk-item">
+                            <span class="ar-di-glyph">✎</span>
+                            <span class="ar-di-name">Sketches & Manuscripts</span>
+                        </div>
+                        <div class="ar-desk-item">
+                            <span class="ar-di-glyph">♪</span>
+                            <span class="ar-di-name">Music Player — Now Playing</span>
+                            <span class="ar-di-now">▼ Godspeed You! Black Emperor</span>
+                        </div>
+                        <div class="ar-desk-item">
+                            <span class="ar-di-glyph">◈</span>
+                            <span class="ar-di-name">Inspiration Sources</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ar-footer">
+                <div class="ar-footer-stat">
+                    <span class="ar-fs-val">47</span>
+                    <span class="ar-fs-label">ARTIFACTS</span>
+                </div>
+                <div class="ar-footer-stat">
+                    <span class="ar-fs-val">247</span>
+                    <span class="ar-fs-label">BLOOD ACCEPTED</span>
+                </div>
+                <div class="ar-footer-stat">
+                    <span class="ar-fs-val">12</span>
+                    <span class="ar-fs-label">CONTRACTS</span>
+                </div>
+                <div class="ar-footer-stat">
+                    <span class="ar-fs-val">89</span>
+                    <span class="ar-fs-label">OBSERVERS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FUTURE — Love Dog City                        -->
+    <!-- ============================================ -->
+    <section id="future" class="section-future">
+        <div class="section-header">
+            <span class="section-num">// 010</span>
+            <h2 class="section-title">LD.CITY</h2>
+            <span class="section-cn">虚拟节点</span>
+        </div>
+
+        <div class="future-content" data-reveal>
+            <p class="future-lead">> PHASE 04 — VIRTUAL NODE PROTOCOL</p>
+            <p class="future-lead-en">> STATUS: IN DEVELOPMENT</p>
+            <p class="future-desc">> CREATURE ASSIGNED: PERSONAL ROOM / ARTIFACT DISPLAY / EXHIBITION ACCESS / ALLY SEARCH</p>
+            <p class="future-desc-en">> PROTOCOL: SPATIAL. PERSISTENT. UNDERGROUND.</p>
+        </div>
+
+        <div class="future-roadmap" data-reveal>
+            <div class="roadmap-phase">
+                <div class="rp-num">01</div>
+                <div class="rp-title">CULTURE</div>
+                <div class="rp-desc">> ARCHIVE.BUILD — CREATURE AGGREGATION NODE</div>
+            </div>
+            <div class="roadmap-line"></div>
+            <div class="roadmap-phase">
+                <div class="rp-num">02</div>
+                <div class="rp-title">TRADE</div>
+                <div class="rp-desc">> CONTRACT.BOARD — PATRON ACCESS PROTOCOL</div>
+            </div>
+            <div class="roadmap-line"></div>
+            <div class="roadmap-phase">
+                <div class="rp-num">03</div>
+                <div class="rp-title">ECOSYSTEM</div>
+                <div class="rp-desc">> IP.NETWORK — MERCH / VINYL / FILM / EXHIBIT</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================ -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-manifesto">
+                <p class="fm-line">> STANDARD.ANSWERS: REJECTED</p>
+                <p class="fm-line fm-emphasis">> WRONG.ANSWERS: ARCHIVED</p>
+                <p class="fm-line-en">> UNCLASSIFIED.ENTITIES: ACCEPTED</p>
+                <p class="fm-final">> LD.INTL — EST. 1999 // REVIVED 2035</p>
+                <p class="fm-final-en">> SYSTEM STATUS: UNSTABLE // SIGNAL: PERSISTENT</p>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="fc-title">LD.INTL</div>
+                    <div class="fc-links">
+                        <a href="#hero" data-nav>Archive</a>
+                        <a href="#creatures" data-nav>Creatures</a>
+                        <a href="#contracts" data-nav>Contracts</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="fc-title">NETWORK</div>
+                    <div class="fc-links">
+                        <a href="#kennel" data-nav>The Kennel</a>
+                        <a href="#dna" data-nav>Creative DNA</a>
+                        <a href="#future" data-nav>LD City</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="fc-title">SIGNAL</div>
+                    <div class="fc-links">
+                        <a href="#">Telegram</a>
+                        <a href="#">Discord</a>
+                        <a href="#">Signal</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="fb-left">
+                    <span class="fb-mark">⚑</span>
+                    <span>LOVE DOG INTERNATIONAL</span>
+                    <span class="fb-sep">/</span>
+                    <span>EST. 1999</span>
+                    <span class="fb-sep">/</span>
+                    <span>SECTOR 7G</span>
+                </div>
+                <div class="fb-right">
+                    <span class="fb-status"><span class="fb-dot"></span> SYSTEM ONLINE</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- ============================================ -->
+<!-- SOUL SCANNER OVERLAY                          -->
+<!-- ============================================ -->
+<div class="soul-overlay" id="soul-overlay">
+    <div class="soul-overlay-scanline"></div>
+    <div class="soul-overlay-noise"></div>
+
+    <!-- Close button -->
+    <button class="soul-overlay-close" id="soul-overlay-close" title="ABORT SCAN">
+        <span>×</span>
+        <span class="soul-close-label">ABORT</span>
+    </button>
+
+    <!-- Phase 1: Intro -->
+    <div class="soul-phase soul-phase-intro active" id="soul-phase-intro">
+        <div class="soul-intro-content">
+            <div class="soul-intro-warning">
+                <div class="soul-warning-icon">⚠</div>
+                <div class="soul-warning-text">
+                    <h3>SOUL SCANNER</h3>
+                    <p class="soul-warning-sub">灵魂扫描系统 v2.035</p>
+                </div>
+            </div>
+
+            <div class="soul-intro-body">
+                <p class="soul-intro-line">> SOUL_SCANNER.exe — AWAITING CONFIRMATION</p>
+                <p class="soul-intro-line-cn">> 100 QUESTIONS / 10 MODULES / ~15 MIN RUNTIME</p>
+
+                <div class="soul-intro-stats">
+                    <div class="soul-intro-stat">
+                        <span class="soul-stat-num">100</span>
+                        <span class="soul-stat-label">QUESTIONS</span>
+                    </div>
+                    <div class="soul-intro-stat">
+                        <span class="soul-stat-num">10</span>
+                        <span class="soul-stat-label">CHAPTERS</span>
+                    </div>
+                    <div class="soul-intro-stat">
+                        <span class="soul-stat-num">~15</span>
+                        <span class="soul-stat-label">MINUTES</span>
+                    </div>
+                </div>
+
+                <div class="soul-intro-rules">
+                    <div class="soul-rule">
+                        <span class="soul-rule-num">01</span>
+                        <span class="soul-rule-text">Deception detected. Scanner logs anomalies.</span>
+                        <span class="soul-rule-cn">欺骗将被记录。扫描器检测异常。</span>
+                    </div>
+                    <div class="soul-rule">
+                        <span class="soul-rule-num">02</span>
+                        <span class="soul-rule-text">Select the most accurate response. Not the most desirable.</span>
+                        <span class="soul-rule-cn">选择最准确的响应，而非最理想的。</span>
+                    </div>
+                    <div class="soul-rule">
+                        <span class="soul-rule-num">03</span>
+                        <span class="soul-rule-text">Rescan interval: 180 days. Soul drift detected over time.</span>
+                        <span class="soul-rule-cn">重扫间隔：180天。灵魂会漂移。</span>
+                    </div>
+                </div>
+
+                <div class="soul-intro-disclaimer">
+                    <span>> RESULTS PERMANENTLY LOGGED IN CREATURE DATABASE</span>
+                    <span class="soul-disclaimer-cn">> 结果永久记录于生物数据库</span>
+                </div>
+            </div>
+
+            <button class="soul-begin-btn" id="soul-begin-btn">
+                <span class="soul-begin-en">RUN SOUL_SCANNER.exe</span>
+                <span class="soul-begin-cn">运行扫描程序</span>
+                <span class="soul-begin-arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Phase 2: Questions -->
+    <div class="soul-phase soul-phase-questions" id="soul-phase-questions">
+        <div class="soul-q-header">
+            <div class="soul-q-progress-bar">
+                <div class="soul-q-progress-fill" id="soul-q-progress-fill"></div>
+            </div>
+            <div class="soul-q-meta">
+                <span class="soul-q-chapter" id="soul-q-chapter">CHAPTER 01 / PERSONALITY CORE</span>
+                <span class="soul-q-counter" id="soul-q-counter">01 / 100</span>
+            </div>
+        </div>
+
+        <div class="soul-q-card" id="soul-q-card">
+            <div class="soul-q-number" id="soul-q-number">001</div>
+            <div class="soul-q-text" id="soul-q-text"></div>
+            <div class="soul-q-text-cn" id="soul-q-text-cn"></div>
+            <div class="soul-q-options" id="soul-q-options"></div>
+        </div>
+
+        <div class="soul-q-nav">
+            <button class="soul-q-back" id="soul-q-back">← PREV</button>
+            <div class="soul-q-dots" id="soul-q-dots"></div>
+        </div>
+    </div>
+
+    <!-- Phase 3: Analyzing -->
+    <div class="soul-phase soul-phase-analyzing" id="soul-phase-analyzing">
+        <div class="soul-analyzing-content">
+            <div class="soul-analyzing-eye">
+                <svg viewBox="0 0 200 120" class="soul-eye-svg">
+                    <ellipse cx="100" cy="60" rx="90" ry="50" fill="none" stroke="#9B111E" stroke-width="1.5" opacity="0.4"/>
+                    <ellipse cx="100" cy="60" rx="70" ry="40" fill="none" stroke="#9B111E" stroke-width="1" opacity="0.6"/>
+                    <circle cx="100" cy="60" r="25" fill="#9B111E" opacity="0.8" id="soul-eye-pupil"/>
+                    <circle cx="100" cy="60" r="8" fill="#050505"/>
+                    <circle cx="108" cy="52" r="3" fill="#9B111E" opacity="0.8"/>
+                </svg>
+            </div>
+            <div class="soul-analyzing-text" id="soul-analyzing-text">SCANNING SOUL STRUCTURE...</div>
+            <div class="soul-analyzing-sub" id="soul-analyzing-sub">分析灵魂结构中...</div>
+            <div class="soul-analyzing-bars">
+                <div class="soul-bar-line"><span class="soul-bar-fill" style="animation-delay:0s"></span></div>
+                <div class="soul-bar-line"><span class="soul-bar-fill" style="animation-delay:0.2s"></span></div>
+                <div class="soul-bar-line"><span class="soul-bar-fill" style="animation-delay:0.4s"></span></div>
+                <div class="soul-bar-line"><span class="soul-bar-fill" style="animation-delay:0.6s"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 4: Result -->
+    <div class="soul-phase soul-phase-result" id="soul-phase-result">
+        <div class="soul-card-result" id="soul-card-result">
+            <!-- Populated by JS -->
+        </div>
+        <div class="soul-result-actions">
+            <button class="soul-result-btn" id="soul-result-save">
+                <span>SAVE TO ARCHIVE</span>
+                <span class="soul-result-btn-cn">保存档案</span>
+            </button>
+            <button class="soul-result-btn soul-result-btn-secondary" id="soul-result-rescan">
+                <span>RESCAN</span>
+                <span class="soul-result-btn-cn">重新扫描</span>
+            </button>
+            <button class="soul-result-btn soul-result-btn-tertiary" id="soul-result-close">
+                <span>CLOSE</span>
+                <span class="soul-result-btn-cn">关闭</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SCRIPTS                                       -->
+<!-- ============================================ -->
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Lenis Smooth Scroll -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<!-- Main Script -->
+<script src="js/main.js"></script>
+<!-- Wasteland Effects Engine -->
+<script src="js/wasteland.js"></script>
+<!-- Soul Scanner -->
+<script src="js/soul-scanner.js"></script>
+</body>
+</html>
