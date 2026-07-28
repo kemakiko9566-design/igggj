@@ -6,55 +6,40 @@
 (function() {
     'use strict';
 
-    /* ===== ENTRY SEQUENCE (Boot handled by wasteland.js) ===== */
+    /* ===== ENTRY SEQUENCE (Archive Access) ===== */
     const overlay = document.getElementById('entry-overlay');
     const mainSite = document.getElementById('main-site');
     const enterBtn = document.getElementById('boot-enter');
 
     const hasGSAP = typeof gsap !== 'undefined';
 
-    // Enter button click handler — pixel disintegration transition
+    // Enter button click handler — elegant fade transition
     function enterSite() {
-        // Show pixel dog briefly
-        var pixelDog = document.getElementById('boot-pixel-dog');
-        var bootTerm = document.getElementById('boot-terminal');
-        var glitchArea = document.getElementById('boot-glitch-area');
+        var archive = document.getElementById('entry-archive');
 
         if (hasGSAP) {
             const tl = gsap.timeline();
 
-            // Glitch everything
-            tl.to(bootTerm, { opacity: 0, filter: 'blur(10px)', duration: 0.2 })
-              .to(glitchArea, { opacity: 0, scale: 1.2, filter: 'blur(8px)', duration: 0.3 }, '-=0.15')
-              .to(enterBtn, { opacity: 0, y: 20, duration: 0.2 }, '-=0.2');
-
-            // Pixel disintegrate overlay
-            tl.to(overlay, {
-                filter: 'brightness(3) contrast(3) hue-rotate(90deg)',
-                duration: 0.1
-            })
-            .to(overlay, {
-                scale: 1.05,
-                opacity: 0,
-                filter: 'brightness(0) blur(20px) hue-rotate(180deg)',
-                duration: 0.5,
-                ease: 'power2.in',
-                onComplete: function() {
-                    overlay.style.display = 'none';
-                    mainSite.classList.remove('hidden');
-                    initMainSite();
-                }
-            });
+            // Fade out archive content
+            tl.to(archive, { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' })
+              .to(overlay, {
+                  opacity: 0,
+                  duration: 0.6,
+                  ease: 'power2.inOut',
+                  onComplete: function() {
+                      overlay.style.display = 'none';
+                      mainSite.classList.remove('hidden');
+                      initMainSite();
+                  }
+              }, '-=0.2');
         } else {
-            overlay.style.transition = 'opacity 0.5s, transform 0.5s, filter 0.5s';
+            overlay.style.transition = 'opacity 0.6s ease';
             overlay.style.opacity = '0';
-            overlay.style.transform = 'scale(1.05)';
-            overlay.style.filter = 'blur(10px) brightness(0)';
             setTimeout(() => {
                 overlay.style.display = 'none';
                 mainSite.classList.remove('hidden');
                 initMainSite();
-            }, 500);
+            }, 600);
         }
     }
 
@@ -128,7 +113,7 @@
         /* --- Hero entrance animation --- */
         const heroContent = document.querySelector('.hero-content');
         if (heroContent && hasGSAP) {
-            const heroTl = gsap.timeline({ delay: 0.5 });
+            const heroTl = gsap.timeline({ delay: 0.3 });
             const heroTag = document.querySelector('.hero-tag');
             const heroTitle = document.querySelector('.hero-title');
             const heroSubtitle = document.querySelector('.hero-subtitle');
@@ -138,13 +123,13 @@
             const heroScroll = document.querySelector('.hero-scroll-hint');
 
             heroTl
-                .to(heroTag, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', from: { y: 20 } })
-                .fromTo(heroTitle, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3')
-                .to(heroSubtitle, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.3')
-                .fromTo(heroYear, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, '-=0.2')
-                .to(heroDesc, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', from: { y: 20 } }, '-=0.3')
-                .to(heroCta, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', from: { y: 20 } }, '-=0.2')
-                .to(heroScroll, { opacity: 1, duration: 0.5 }, '+=0.3');
+                .to(heroTag, { opacity: 1, duration: 0.6, ease: 'power2.out' })
+                .to(heroTitle, { opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.3')
+                .to(heroSubtitle, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.4')
+                .to(heroYear, { opacity: 1, duration: 1.2, ease: 'power3.out' }, '-=0.8')
+                .to(heroDesc, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.4')
+                .to(heroCta, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.3')
+                .to(heroScroll, { opacity: 0.6, duration: 0.5 }, '+=0.3');
         }
 
         /* --- Scroll Reveal (data-reveal) --- */
@@ -262,8 +247,10 @@
                 const href = link.getAttribute('href');
                 if (href === '#' + current) {
                     link.style.color = 'var(--c-bone)';
+                    link.style.borderBottom = '1px solid var(--c-accent)';
                 } else {
                     link.style.color = '';
+                    link.style.borderBottom = '';
                 }
             });
         }
@@ -341,7 +328,7 @@
             document.body.appendChild(flash);
 
             const msg = document.createElement('div');
-            msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;font-family:Cinzel,serif;font-size:48px;color:#9B111E;text-shadow:0 0 30px rgba(155,17,30,0.5);pointer-events:none;letter-spacing:0.1em;';
+            msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;font-family:Cormorant Garamond,serif;font-size:42px;color:#C4A35A;font-style:italic;text-shadow:0 0 20px rgba(196,163,90,0.3);pointer-events:none;letter-spacing:0.05em;';
             msg.textContent = '⚑ GOOD DOG';
             document.body.appendChild(msg);
 
@@ -709,9 +696,9 @@
         // We need to make sure it's included. The updateNavActive function
         // queries all section[id] elements, so DOGMA is automatically included.
 
-        console.log('%c⚑ LOVE DOG INTERNATIONAL', 'color: #9B111E; font-size: 20px; font-weight: bold; font-family: monospace;');
-        console.log('%cThe world loves standard answers. We collect the wrong ones.', 'color: #D8D2C4; font-size: 12px; font-family: monospace;');
-        console.log('%cHint: type "DOG" on your keyboard...', 'color: #39FF14; font-size: 11px; font-family: monospace;');
+        console.log('%c⚑ LOVE DOG INTERNATIONAL', 'color: #C4A35A; font-size: 18px; font-weight: bold; font-family: serif;');
+        console.log('%cUnderground Archive System // Est. 1999', 'color: #8A8580; font-size: 11px; font-family: monospace;');
+        console.log('%cHint: type "DOG" on your keyboard...', 'color: #C4A35A; font-size: 10px; font-family: monospace;');
     }
 
 })();

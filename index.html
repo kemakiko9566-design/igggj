@@ -6,10 +6,10 @@
     <title>LOVE DOG INTERNATIONAL — The Global Underground Talent Network</title>
     <meta name="description" content="LD.INTL // PIXEL UNDERGROUND NETWORK // EST. 1999 // CREATURE DATABASE ACTIVE">
 
-    <!-- Fonts — Pixel / Terminal / Retro -->
+    <!-- Fonts — Editorial Serif + Clean Sans + Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
@@ -17,57 +17,51 @@
 <body>
 
 <!-- ============================================ -->
-<!-- ENTRY OVERLAY — BIOS Boot Sequence           -->
+<!-- ENTRY OVERLAY — Archive Access Terminal       -->
 <!-- ============================================ -->
 <div id="entry-overlay">
-    <!-- Binary rain behind boot -->
-    <div class="boot-rain-bg"></div>
+    <!-- Archive Access Card -->
+    <div class="entry-archive" id="entry-archive">
+        <div class="entry-archive-brand">LOVE DOG</div>
+        <div class="entry-archive-brand-2">International</div>
 
-    <!-- Pixel dog ASCII -->
-    <pre class="boot-pixel-dog" id="boot-pixel-dog">
-    __      _
-  o'')}____//
-   `_/      )
-   (_(_/-(_/
-    </pre>
+        <div class="entry-archive-node">ARCHIVE NODE 07</div>
 
-    <!-- Boot terminal -->
-    <div class="boot-terminal" id="boot-terminal">
-        <div class="boot-terminal-header">
-            <span class="boot-term-dot" style="background:#FF3344"></span>
-            <span class="boot-term-dot" style="background:#FFD166"></span>
-            <span class="boot-term-dot" style="background:#00FF41"></span>
-            <span class="boot-term-title">LOVE_DOG_OS // TERMINAL</span>
+        <div class="entry-archive-data">
+            <div class="entry-data-row">
+                <span class="entry-data-key">STATUS</span>
+                <span class="entry-data-val blink">ONLINE</span>
+            </div>
+            <div class="entry-data-row">
+                <span class="entry-data-key">MEMBERS</span>
+                <span class="entry-data-val">48,291</span>
+            </div>
+            <div class="entry-data-row">
+                <span class="entry-data-key">LAST UPDATE</span>
+                <span class="entry-data-val">2026.07</span>
+            </div>
+            <div class="entry-data-row">
+                <span class="entry-data-key">CLEARANCE</span>
+                <span class="entry-data-val">GUEST</span>
+            </div>
+            <div class="entry-data-row">
+                <span class="entry-data-key">SIGNAL</span>
+                <span class="entry-data-val">UNSTABLE</span>
+            </div>
         </div>
-        <div class="boot-terminal-body" id="boot-lines">
-            <!-- Populated by wasteland.js -->
-        </div>
+
+        <!-- Enter button -->
+        <button class="boot-enter-btn" id="boot-enter">
+            <span class="boot-enter-text">ACCESS ARCHIVE</span>
+            <span class="boot-enter-sub">进入档案系统</span>
+        </button>
     </div>
-
-    <!-- Glitch welcome -->
-    <div class="boot-glitch-area" id="boot-glitch-area">
-        <div class="boot-glitch-text" id="boot-glitch"></div>
-        <div class="boot-welcome" id="boot-welcome">
-            <div class="boot-welcome-line">UNKNOWN CREATURE.</div>
-            <div class="boot-welcome-brand">LOVE DOG</div>
-            <div class="boot-welcome-brand-2">INTERNATIONAL</div>
-            <div class="boot-welcome-sub">UNDERGROUND.NODE // EST. 1999 // SYSTEM UNSTABLE</div>
-        </div>
-    </div>
-
-    <!-- Enter button -->
-    <button class="boot-enter-btn" id="boot-enter">
-        <span class="boot-enter-bracket">[</span>
-        <span class="boot-enter-text">ENTER THE UNDERGROUND</span>
-        <span class="boot-enter-bracket">]</span>
-        <span class="boot-enter-sub">进入地下世界</span>
-    </button>
 
     <!-- Corner HUD -->
-    <div class="entry-hud entry-hud-tl">LD-OS v7.92.1999</div>
-    <div class="entry-hud entry-hud-tr">SECTOR 7G // CLEARANCE: NONE</div>
-    <div class="entry-hud entry-hud-bl">SIGNAL: <span class="hud-blink">UNSTABLE</span></div>
-    <div class="entry-hud entry-hud-br">EST. 1999 // REVIVED 2035</div>
+    <div class="entry-hud entry-hud-tl">LD-OS v7.92</div>
+    <div class="entry-hud entry-hud-tr">SECTOR 7G</div>
+    <div class="entry-hud entry-hud-bl">EST. 1999</div>
+    <div class="entry-hud entry-hud-br">REVIVED 2026</div>
 </div>
 
 <!-- ============================================ -->
@@ -116,16 +110,16 @@
         <div class="hero-content">
             <div class="hero-tag">
                 <span class="hero-tag-bracket">[</span>
-                TRANSMISSION 00.001
+                ARCHIVE NODE 07 / TRANSMISSION 00.001
                 <span class="hero-tag-bracket">]</span>
             </div>
             <h1 class="hero-title" data-glitch="LOVE DOG INTERNATIONAL">
                 <span class="hero-title-line">LOVE DOG</span>
-                <span class="hero-title-line hero-title-line-2">INTERNATIONAL</span>
+                <span class="hero-title-line hero-title-line-2">International</span>
             </h1>
             <div class="hero-subtitle">
-                <p class="hero-sub-en">PIXEL UNDERGROUND NETWORK</p>
-                <p class="hero-sub-cn">地下节点网络</p>
+                <p class="hero-sub-en">UNDERGROUND ARCHIVE SYSTEM</p>
+                <p class="hero-sub-cn">地下档案系统</p>
             </div>
             <div class="hero-year">1999</div>
             <div class="hero-desc">
@@ -134,8 +128,8 @@
             </div>
             <div class="hero-cta-group">
                 <a href="#worldview" class="btn-primary" data-nav>
-                    <span class="btn-text">RELEASE CREATURE</span>
-                    <span class="btn-sub">释放个体</span>
+                    <span class="btn-text">ACCESS ARCHIVE</span>
+                    <span class="btn-sub">进入档案</span>
                 </a>
                 <a href="#contracts" class="btn-secondary" data-nav>
                     <span class="btn-text">VIEW CONTRACTS</span>
@@ -629,7 +623,7 @@
             <div class="dogma-dna-result hidden" id="dogma-dna-result">
                 <div class="ddr-header">
                     <span class="ddr-label">> CULTURE_DNA RESULT</span>
-                    <span class="ddr-date" id="ddr-date">SCAN: 2035.07.29</span>
+                    <span class="ddr-date" id="ddr-date">SCAN: 2026.07.29</span>
                 </div>
                 <div class="ddr-archetype">
                     <div class="ddr-archetype-label">> ARCHETYPE MATCHED</div>
@@ -882,7 +876,7 @@
             <div class="dna-results" data-reveal>
                 <div class="dna-result-header">
                     <span class="dna-result-id">CREATURE: LD-039281</span>
-                    <span class="dna-result-date">SCAN: 2035.07.29</span>
+                    <span class="dna-result-date">SCAN: 2026.07.29</span>
                 </div>
 
                 <div class="dna-bars-section">
@@ -1267,7 +1261,7 @@
                 <p class="fm-line">> STANDARD.ANSWERS: REJECTED</p>
                 <p class="fm-line fm-emphasis">> WRONG.ANSWERS: ARCHIVED</p>
                 <p class="fm-line-en">> UNCLASSIFIED.ENTITIES: ACCEPTED</p>
-                <p class="fm-final">> LD.INTL — EST. 1999 // REVIVED 2035</p>
+                <p class="fm-final">> LD.INTL — EST. 1999 // REVIVED 2026</p>
                 <p class="fm-final-en">> SYSTEM STATUS: UNSTABLE // SIGNAL: PERSISTENT</p>
             </div>
 

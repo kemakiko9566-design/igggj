@@ -1405,7 +1405,7 @@
                 '<div class="soul-archetype-name">' + card.archetype.name + '</div>' +
                 '<div class="soul-archetype-cn">' + card.archetype.nameCn + '</div>' +
                 '<div class="soul-archetype-desc">' + card.archetype.desc + '</div>' +
-                '<div class="soul-archetype-desc" style="margin-top:8px;color:#555;">' + card.archetype.descCn + '</div>' +
+                '<div class="soul-archetype-desc" style="margin-top:8px;color:#8A8580;">' + card.archetype.descCn + '</div>' +
             '</div>' +
 
             '<div class="soul-card-traits">' +
@@ -1591,7 +1591,7 @@
         // Load previous result
         loadPreviousResult();
 
-        console.log('%c⚑ SOUL SCANNER v2.035 — READY', 'color: #9B111E; font-size: 12px; font-family: monospace;');
+        console.log('%c⚑ SOUL SCANNER v2.035 — READY', 'color: #C4A35A; font-size: 11px; font-family: monospace;');
     }
 
     // Initialize when DOM is ready
