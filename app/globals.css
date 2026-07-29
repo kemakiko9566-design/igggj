@@ -3644,3 +3644,43 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* ============================================================
+   NAV AUTH CONTROLS (Phase 2 — Supabase)
+   ============================================================ */
+.nav-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--color-border);
+}
+.nav-auth-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-bone-dim);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  padding: 5px 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-auth-btn:hover {
+  color: var(--color-bone);
+  border-color: var(--color-blood);
+}
+.nav-auth-user {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-bone-dim);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-auth-logout {
+  color: var(--color-blood);
+}

@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import EntryOverlay from './EntryOverlay';
 import Overlays from './Overlays';
+import NavBar from './NavBar';
+import AuthModal from './AuthModal';
+import CreatureModal from './CreatureModal';
+import { AuthProvider, useAuth } from './AuthProvider';
 import {
-  Nav,
   Hero,
   WorldView,
   CreatureFiles,
@@ -19,9 +22,15 @@ import {
   SiteFooter,
 } from './sections';
 
-export default function SiteShell() {
+function ShellInner() {
   const [entered, setEntered] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  const { openAuth } = useAuth();
+  const openAuthRef = useRef(openAuth);
+
+  useEffect(() => {
+    openAuthRef.current = openAuth;
+  });
 
   useEffect(() => {
     if (!entered) return;
@@ -76,6 +85,14 @@ export default function SiteShell() {
         a.addEventListener('click', handler);
         cleanupFns.push(() => a.removeEventListener('click', handler));
       });
+
+      // Hero "REGISTER" → open auth modal (wires the static prototype button)
+      const regBtn = document.getElementById('hero-register-btn');
+      if (regBtn) {
+        const regHandler = () => openAuthRef.current();
+        regBtn.addEventListener('click', regHandler);
+        cleanupFns.push(() => regBtn.removeEventListener('click', regHandler));
+      }
     })();
 
     return () => {
@@ -90,7 +107,7 @@ export default function SiteShell() {
       {!entered && <EntryOverlay onEnter={() => setEntered(true)} />}
       <div id="main-site">
         <Overlays />
-        <Nav />
+        <NavBar />
         <main ref={mainRef}>
           <Hero />
           <WorldView />
@@ -106,6 +123,16 @@ export default function SiteShell() {
         </main>
         <SiteFooter />
       </div>
+      <AuthModal />
+      <CreatureModal />
     </>
+  );
+}
+
+export default function SiteShell() {
+  return (
+    <AuthProvider>
+      <ShellInner />
+    </AuthProvider>
   );
 }

@@ -41,13 +41,34 @@
 
 | Phase | 内容 | 关键产物 | 状态 |
 |-------|------|----------|------|
-| **Phase 0** | 整理项目，建立回滚锚点，输出迁移规划 | MIGRATION_PLAN.md + 锚点 hash | ✅ 进行中 |
-| **Phase 1** | 迁移 Next.js 15，保留全部视觉效果 | `app/`、`components/`、`package.json`、设计 token 固化 | ⏳ 本次执行 |
-| **Phase 2** | 接入 Supabase：注册/登录/Session/Creature Profile | Supabase client、auth 流程、creature 表 + CRUD | 待执行 |
+| **Phase 0** | 整理项目，建立回滚锚点，输出迁移规划 | MIGRATION_PLAN.md + 锚点 hash | ✅ 完成 |
+| **Phase 1** | 迁移 Next.js 15，保留全部视觉效果 | `app/`、`components/`、`package.json`、设计 token 固化 | ✅ 完成 |
+| **Phase 2** | 接入 Supabase：注册/登录/Session/Creature Profile | Supabase client、auth 流程、creature 表 + CRUD | ✅ 完成（commit 见各阶段报告） |
 | **Phase 3** | 迁移 Soul Scanner，真实数据保存 + AI 解读 + pgvector | soul_scan 表、AI 路由、向量存储 | 待执行 |
 | **Phase 4** | 接入 Discourse 社区 | Discourse SSO/API、Kennel 频道联动 | 待执行 |
 | **Phase 5** | 匹配系统（基于 pgvector 人格向量） | 匹配 API + 推荐 UI | 待执行 |
 | **Phase 6** | 部署 Vercel + Supabase 生产环境 | 部署配置、环境变量、CI | 待执行 |
+
+---
+
+## 2.5 Phase 2 实现（Supabase 接入）
+
+**新增依赖**：`@supabase/supabase-js@^2` + `@supabase/ssr@^0.5`（成熟开源方案，不重复造轮子）。
+
+**新增/改动文件**
+- `lib/supabase/client.ts`：浏览器端 Supabase 客户端工厂；`isSupabaseConfigured` 守卫——未配置时返回 `null`，保证无凭据也能构建/运行（demo 模式）。
+- `lib/supabase/server.ts`：服务端客户端工厂（`@supabase/ssr` `createServerClient` + Next `cookies()`），预留给 Phase 3+ 的 SSR 数据读取。
+- `middleware.ts`：刷新 Supabase 会话 cookie；未配置时直接放行，安全无副作用。
+- `supabase/migrations/0001_init.sql`：Phase 2 数据库 schema——`profiles`（注册自动建）、`creatures`（用户 Creature Profile）、`dogma_progress`（Phase 3 预留）、`soul_scans`（Phase 3 预留，含 `vector(32)` 人格向量）。均已启用 RLS，creatures 公开可读、仅主人可写；含 `on_auth_user_created` 触发器自动建 profile。
+- `.env.example`：Supabase URL / anon key 模板（复制为 `.env.local` 后填入，`.env.local` 已被 git 忽略）。
+- `components/AuthProvider.tsx`（`'use client'`）：全局 auth 上下文——session / user / loading / 模态开合状态 + `signIn` / `signUp` / `signOut`。
+- `components/AuthModal.tsx`：登录/注册双 Tab 表单；未配置时显示「配置 Supabase」提示。
+- `components/CreatureModal.tsx`：登录用户创建 / 列出自己的 Creature Profile（写入 `creatures` 表）。
+- `components/NavBar.tsx`（`'use client'`）：替换原静态 `Nav`，复用相同 markup 与 `id="main-nav"`；根据登录态显示 LOGIN / RELEASE CREATURE + 邮箱 + 登出。
+- `components/SiteShell.tsx`：用 `AuthProvider` 包裹；Hero 的 `#hero-register-btn` 死按钮接入 `openAuth()`；渲染 `AuthModal` / `CreatureModal`。
+- `app/globals.css`：追加 `.nav-auth*` 样式（沿用 4 色 CSS 变量，零视觉破坏）。
+
+**运行模式（重要）**：本阶段代码在无 Supabase 凭据时进入「demo 模式」——Auth UI 正常渲染但提交会提示先配置 `.env.local`。填入真实凭据后无需改代码即可启用真实注册/登录/会话/Creature Profile。受沙箱限制（所有 Connector disconnected、无 Supabase 项目），本阶段无法做真实登录的端到端验证，需用户在 Supabase 建项目并填 `.env.local` 后自测。
 
 ---
 
