@@ -621,7 +621,7 @@ export function CreativeDNA() {
 /* ============================================================
    SOUL SCANNER (section)
    ============================================================ */
-export function SoulScanner() {
+export function SoulScanner({ onOpenScan }: { onOpenScan?: () => void }) {
   const chapters = [
     ['01', 'PERSONALITY CORE', '人格核心'],
     ['02', 'EMOTIONAL BOND', '情感依恋'],
@@ -667,7 +667,7 @@ export function SoulScanner() {
             <span className="soul-scan-sep">·</span>
             <span className="soul-scan-stat"><strong>∞</strong> ARCHETYPES</span>
           </div>
-          <button className="soul-scan-btn" id="soul-scan-trigger">
+          <button className="soul-scan-btn" id="soul-scan-trigger" onClick={() => onOpenScan?.()}>
             <span className="soul-scan-btn-en">RUN SOUL_SCANNER.exe</span>
             <span className="soul-scan-btn-cn">运行扫描程序</span>
             <span className="soul-scan-btn-arrow">→</span>

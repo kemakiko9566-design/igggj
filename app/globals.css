@@ -3491,6 +3491,92 @@ section:last-of-type {
 }
 
 /* ============================================
+   19b. SOUL SCANNER — Phase 3 modal additions
+   ============================================ */
+.soul-q-options .soul-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+.soul-opt-en {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--c-bone);
+}
+.soul-opt-cn {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--c-bone-dim);
+}
+
+.soul-archetype-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--c-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.soul-trait-row { margin-bottom: 8px; }
+.soul-trait-cn { color: var(--c-bone-dim); margin-left: 4px; }
+.soul-trait-val { margin-left: auto; color: var(--c-blood); }
+
+.soul-profile-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--c-muted-dim);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+.soul-profile-line span { color: var(--c-muted); letter-spacing: 0.08em; }
+.soul-profile-line strong { color: var(--c-bone); font-weight: 600; text-align: right; }
+
+.soul-reading-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--c-bone);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+.soul-reading-cn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--c-bone-dim);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.soul-save-status {
+  max-width: 600px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--c-border-blood);
+  background: var(--c-bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+}
+.soul-save-status.ok { color: var(--c-toxic); border-color: var(--c-toxic); }
+.soul-save-status.err { color: var(--c-blood); }
+.soul-save-status.demo { color: var(--c-bone-dim); }
+.soul-save-login {
+  background: none;
+  border: none;
+  color: var(--c-blood);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+.soul-save-login:hover { text-decoration: underline; }
+
+/* ============================================
    20. SCROLL REVEAL
    ============================================ */
 [data-reveal] {

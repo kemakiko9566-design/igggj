@@ -44,7 +44,7 @@
 | **Phase 0** | 整理项目，建立回滚锚点，输出迁移规划 | MIGRATION_PLAN.md + 锚点 hash | ✅ 完成 |
 | **Phase 1** | 迁移 Next.js 15，保留全部视觉效果 | `app/`、`components/`、`package.json`、设计 token 固化 | ✅ 完成 |
 | **Phase 2** | 接入 Supabase：注册/登录/Session/Creature Profile | Supabase client、auth 流程、creature 表 + CRUD | ✅ 完成（commit 见各阶段报告） |
-| **Phase 3** | 迁移 Soul Scanner，真实数据保存 + AI 解读 + pgvector | soul_scan 表、AI 路由、向量存储 | 待执行 |
+| **Phase 3** | 迁移 Soul Scanner，真实数据保存 + AI 解读 + pgvector | soul_scan 表、AI 路由、向量存储 | ✅ 代码完成（待构建验证 + commit；本会话 shell 受限） |
 | **Phase 4** | 接入 Discourse 社区 | Discourse SSO/API、Kennel 频道联动 | 待执行 |
 | **Phase 5** | 匹配系统（基于 pgvector 人格向量） | 匹配 API + 推荐 UI | 待执行 |
 | **Phase 6** | 部署 Vercel + Supabase 生产环境 | 部署配置、环境变量、CI | 待执行 |
@@ -59,7 +59,7 @@
 - `lib/supabase/client.ts`：浏览器端 Supabase 客户端工厂；`isSupabaseConfigured` 守卫——未配置时返回 `null`，保证无凭据也能构建/运行（demo 模式）。
 - `lib/supabase/server.ts`：服务端客户端工厂（`@supabase/ssr` `createServerClient` + Next `cookies()`），预留给 Phase 3+ 的 SSR 数据读取。
 - `middleware.ts`：刷新 Supabase 会话 cookie；未配置时直接放行，安全无副作用。
-- `supabase/migrations/0001_init.sql`：Phase 2 数据库 schema——`profiles`（注册自动建）、`creatures`（用户 Creature Profile）、`dogma_progress`（Phase 3 预留）、`soul_scans`（Phase 3 预留，含 `vector(32)` 人格向量）。均已启用 RLS，creatures 公开可读、仅主人可写；含 `on_auth_user_created` 触发器自动建 profile。
+- `supabase/migrations/0001_init.sql`：Phase 2 数据库 schema——`profiles`（注册自动建）、`creatures`（用户 Creature Profile）、`dogma_progress`（Phase 3 预留）、`soul_scans`（Phase 3 预留，含 `vector(24)` 人格向量，24 对应 24 个特质维度）。均已启用 RLS，creatures 公开可读、仅主人可写；含 `on_auth_user_created` 触发器自动建 profile。
 - `.env.example`：Supabase URL / anon key 模板（复制为 `.env.local` 后填入，`.env.local` 已被 git 忽略）。
 - `components/AuthProvider.tsx`（`'use client'`）：全局 auth 上下文——session / user / loading / 模态开合状态 + `signIn` / `signUp` / `signOut`。
 - `components/AuthModal.tsx`：登录/注册双 Tab 表单；未配置时显示「配置 Supabase」提示。
@@ -69,6 +69,25 @@
 - `app/globals.css`：追加 `.nav-auth*` 样式（沿用 4 色 CSS 变量，零视觉破坏）。
 
 **运行模式（重要）**：本阶段代码在无 Supabase 凭据时进入「demo 模式」——Auth UI 正常渲染但提交会提示先配置 `.env.local`。填入真实凭据后无需改代码即可启用真实注册/登录/会话/Creature Profile。受沙箱限制（所有 Connector disconnected、无 Supabase 项目），本阶段无法做真实登录的端到端验证，需用户在 Supabase 建项目并填 `.env.local` 后自测。
+
+---
+
+## 2.6 Phase 3 实现（Soul Scanner 真实化）
+
+**题库来源（零转录、单一真相）**：`lib/soul-data.ts` 通过 webpack `?raw` 在构建期直接读取 `js/soul-scanner.js` 的源码文本，再用 `extractSoulArrays()` 解析出 `QUESTIONS`（100 题 / 10 章）与 `ARCHETYPES`（12 原型）为带类型的数组。无需手写复制、不依赖运行时 shell，客户端与服务端 API 共用同一份数据。
+
+**新增/改动文件**
+- `lib/soul-engine.ts`：纯函数评分引擎（从 `js/soul-scanner.js` 1:1 移植）——`calculateScores` / `getMaxPossible` / `normalizeTrait` / `determineArchetype`（按 high/mid/low 条件匹配 12 原型）/ `getTopTraits` / `generateCreatureId` / `buildSoulCard`；`buildVector()` 输出 24 维归一化人格向量（pgvector 维度）；`cosineSimilarity()` 留待 Phase 5 匹配；`templateInterpretation()` 无 AI key 时的确定性品牌化解读；`extractSoulArrays()` 解析源码。
+- `lib/soul-data.ts`：经 `?raw` 加载题库，导出 `QUESTIONS` / `ARCHETYPES`；`global.d.ts` 声明 `*?raw` 模块类型。
+- `app/api/soul-scan/route.ts`：POST `/api/soul-scan`——接收 `answers`，服务端计算 soul card + 24 维向量；若配置了 `DEEPSEEK_API_KEY` 或 `OPENAI_API_KEY` 则调用模型生成 `en/cn` 解读，否则回退 `templateInterpretation`；返回 `{ card, vector, interpretation }`。**AI key 仅留服务端，绝不进浏览器。**
+- `components/SoulScannerModal.tsx`（`'use client'`）：完整四阶段流程（intro → questions 逐题/进度条/章节/圆点导航 → analyzing 眼睛动画 → result 原型卡 + 特质条 + 神谕解读）。完成后 POST 到 API，结果**优先写入 Supabase `soul_scans`（含 `trait_vector`）**；未配置或已登出则回退 localStorage（DEMO 模式），并在结果页显示保存状态 / 登录持久化按钮。复用 `globals.css` 原有 `.soul-overlay*` 样式，视觉 1:1。
+- `components/sections.tsx`：`SoulScanner` 段落按钮 `onClick` 打开弹窗（`onOpenScan` prop）。
+- `components/SiteShell.tsx`：新增 `soulOpen` 状态并渲染 `SoulScannerModal`。
+- `app/globals.css`：追加 `.soul-opt-*` / `.soul-archetype-label` / `.soul-trait-row` / `.soul-profile-line` / `.soul-reading-*` / `.soul-save-status*` 等 Phase 3 弹窗样式（沿用 4 色变量）。
+- `supabase/migrations/0001_init.sql`：`soul_scans.trait_vector` 改为 `vector(24)`（与引擎维度一致）。
+- `.env.example`：新增 `DEEPSEEK_API_KEY` / `DEEPSEEK_MODEL` / `OPENAI_API_KEY` / `OPENAI_MODEL`（服务端，留空则走模板解读）。
+
+**运行模式**：无 Supabase / 无 AI key 时仍可完整跑通 100 题流程，结果以 DEMO 模式存 localStorage；配齐后自动持久化与 AI 解读，无需改代码。
 
 ---
 

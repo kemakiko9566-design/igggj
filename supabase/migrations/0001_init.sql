@@ -57,7 +57,7 @@ create table if not exists public.soul_scans (
   id          uuid primary key default gen_random_uuid(),
   user_id     uuid not null references auth.users (id) on delete cascade,
   answers     jsonb,
-  trait_vector vector(32),
+  trait_vector vector(24),
   result      jsonb,
   created_at  timestamptz not null default now()
 );

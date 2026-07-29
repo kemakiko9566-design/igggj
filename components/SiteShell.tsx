@@ -6,6 +6,7 @@ import Overlays from './Overlays';
 import NavBar from './NavBar';
 import AuthModal from './AuthModal';
 import CreatureModal from './CreatureModal';
+import SoulScannerModal from './SoulScannerModal';
 import { AuthProvider, useAuth } from './AuthProvider';
 import {
   Hero,
@@ -24,6 +25,7 @@ import {
 
 function ShellInner() {
   const [entered, setEntered] = useState(false);
+  const [soulOpen, setSoulOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const { openAuth } = useAuth();
   const openAuthRef = useRef(openAuth);
@@ -116,7 +118,7 @@ function ShellInner() {
           <SpeciesClasses />
           <ContractMarket />
           <CreativeDNA />
-          <SoulScanner />
+          <SoulScanner onOpenScan={() => setSoulOpen(true)} />
           <Kennel />
           <ArtifactRoom />
           <Future />
@@ -125,6 +127,7 @@ function ShellInner() {
       </div>
       <AuthModal />
       <CreatureModal />
+      <SoulScannerModal open={soulOpen} onClose={() => setSoulOpen(false)} />
     </>
   );
 }
