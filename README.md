@@ -18,8 +18,8 @@
 
 ## 在线访问
 
-- 预览地址：（部署后填写）
-- 仓库地址：（托管后填写）
+- 线上预览：暂未确认部署地址。
+- [仓库地址](https://github.com/kemakiko9566-design/igggj)
 
 ### 一键部署
 
@@ -40,7 +40,7 @@
 
 ```bash
 # 方式一：Python
-cd love-dog-international
+cd igggj
 python -m http.server 9529
 
 # 方式二：Node
